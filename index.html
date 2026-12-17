@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards | SHA3STUDIOS</title>
+<meta name="description" content="A free multiplayer card table for Windows. Host up to 16 players for Blackjack, Texas Hold’em or any game you invent. Download Cards from SHA3STUDIOS.">
+<meta name="theme-color" content="#050e20">
+<meta property="og:title" content="Cards by SHA3STUDIOS">
+<meta property="og:description" content="Bring your friends and your house rules. Play for free on Windows.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" as="image" href="assets/midwinter.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/sound.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body data-screen="home">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+ <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 3.8 10 2.6V11H1zm10.5-1.4L23 1v10H11.5zM1 12.5h9V21L1 19.7zm10.5 0H23V23l-11.5-1.7z"/></symbol>
+ <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.47 6.5l19.06 11M2.7 10.1l4.1-1.1-1.1-4.1m12.6 14.2L17.2 15l4.1-1.1M2.47 17.5l19.06-11M5.7 19.1 6.8 15l-4.1-1.1m18.6-3.8L17.2 9l1.1-4.1"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="studio" viewBox="0 0 40 40"><path stroke="none" fill="currentColor" d="M20 1 37 20 20 39 3 20zm0 6L8.5 20 20 33l11.5-13z" fill-rule="evenodd"/><path stroke="none" fill="currentColor" d="m20 11 7.5 9-7.5 9-7.5-9z"/></symbol>
+ <symbol id="gallery" viewBox="0 0 24 24"><rect width="19" height="16" x="2.5" y="4" rx="2.2"/><circle r="1.7" cx="8" cy="9.5"/><path d="m3 18 4.2-4.2 3 3 5.8-6.1 5.5 5.8"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24"><rect width="11" height="15" x="3" y="4" rx="1.5" transform="rotate(-15 8 12)"/><path d="m14 5 6.7 2a1.5 1.5 0 0 1 1.1 1.9L18.5 20a1.55 1.55 0 0 1-1.9 1l-6-1.6"/><path d="m8 9 2 2-1 2.5-2-2z" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap mast">
+  <a href="#overview" class="brand" aria-label="SHA3STUDIOS home"><svg aria-hidden="true"><use href="#studio"/></svg><img src="assets/sha3studios.svg" alt="SHA3STUDIOS" width="160" height="20"></a>
+  <nav id="links" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#gameplay">Gameplay</a><a href="#patch-notes">Patch notes</a><a href="#faq">FAQ</a></nav>
+  <div class="controls">
+   <button id="sound" type="button" aria-pressed="false" aria-label="Game soundtrack" title="Play the Cards soundtrack">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M16 8q4 4 0 8m3-11q6.5 7 0 14"/></svg>
+    <span>Sound off</span>
+   </button>
+   <button type="button" id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section id="overview" aria-label="Overview">
+  <div class="sky"></div>
+  <div id="snowfall" aria-hidden="true"></div>
+  <div class="wrap hero">
+   <div class="intro">
+    <div class="edition"><svg aria-hidden="true"><use href="#snow"/></svg>Winter Update</div>
+    <h1><img alt="Cards" src="assets/cards.svg" width="782" height="197"></h1>
+    <p>Bring your friends to a free online card table. Play Blackjack, Texas Hold’em or any game you can deal.</p>
+    <div class="buttons">
+     <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+     <button type="button" class="btn secondary" id="preview"><svg aria-hidden="true"><use href="#gallery"/></svg>View gameplay</button>
+    </div>
+    <div class="meta"><a href="#patch-notes" data-release>v0.10.0</a><span>Windows 64-bit</span><span id="size">39.5 MB</span></div>
+   </div>
+   <div class="showcase">
+    <div class="fan" aria-hidden="true">
+      <div class="hand">
+       <div class="card left"><img src="assets/winter-QH.svg" alt="" width="200" height="280" draggable="false"></div>
+       <div class="card right"><img src="assets/winter-back.svg" alt="" width="200" height="280" draggable="false"></div>
+       <div class="card center"><img src="assets/winter-AS.svg" alt="" width="200" height="280" draggable="false"></div>
+      </div>
+    </div>
+    <div class="decks">
+     <button id="change" type="button" title="Show next deck" aria-label="Show next deck"><svg aria-hidden="true"><use href="#shuffle"/></svg><span aria-live="polite">Winter Crowns</span></button>
+     <div id="dots" role="group" aria-label="Preview a deck"><button aria-label="Winter Crowns" aria-pressed="true"></button><button aria-label="Classic" aria-pressed="false"></button><button aria-label="Deco" aria-pressed="false"></button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block game" id="gameplay">
+   <div class="game-intro">
+    <div class="label">Gameplay</div>
+    <h2>Your table, your rules.</h2>
+    <div class="modes" role="group" aria-label="Game modes">
+     <button data-mode="0" aria-pressed="true"><span class="suit" aria-hidden="true">♠</span>Free play</button>
+     <p>Deal from one deck or several. Take out any cards, make piles and keep score your way. Save your setup for next time.</p>
+     <button data-mode="1" aria-pressed="false"><span class="suit red" aria-hidden="true">♥</span>Blackjack</button>
+     <p hidden>Place a bet with play chips and take on the dealer. Hit, stand or double down as you get as close to 21 as you dare.</p>
+     <button data-mode="2" aria-pressed="false"><span class="suit" aria-hidden="true">♣</span>Texas Hold’em</button>
+     <p hidden>Start with two private cards. Bet, bluff or fold as the dealer reveals the flop, turn and river.</p>
+    </div>
+   </div>
+   <button class="screenshot" type="button" aria-label="Enlarge gameplay screenshot"><img src="assets/free.webp" alt="Four friends playing Free play at a blue table with the Winter Crowns deck" width="1440" height="810" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+ </section>
+ <section id="patch-notes" class="log">
+   <div class="wrap block split">
+    <div>
+     <div class="label">Patch notes</div>
+     <h2>What’s new</h2>
+     <p class="stamp"><span data-release>v0.10.0</span> <time datetime="2026-12-17">December 17, 2026</time></p>
+     <a href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases" class="history">All releases on GitHub</a>
+    </div>
+    <ul id="notes">
+     <li>Choose a folder and desktop shortcut during installation.</li>
+     <li>Check GitHub Releases for game and launcher updates.</li>
+     <li>Upload a GIF as your profile picture.</li>
+     <li>See friends and send invites from the right sidebar.</li>
+     <li>Try Winter Crowns with 54 illustrated faces and a new back.</li>
+     <li>Look for a soft corner glow when it’s your turn.</li>
+     <li>Hover over the center card after the menu zooms in.</li>
+     <li>Click the logo 20 times to cycle through five colors.</li>
+    </ul>
+   </div>
+ </section>
+ <section id="faq" class="wrap block split">
+  <div><div class="label">FAQ</div><h2>Before you play</h2></div>
+  <div class="answers">
+   <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack and Texas Hold’em have no cash value.</p></details>
+   <details><summary>How do I install it?</summary><p>Open CardsLauncher.exe on a 64-bit Windows PC. Choose Install game, pick a folder and click Install. When it finishes, choose Launch. The Tutorial walks you through the controls.</p></details>
+   <details><summary>How do I get my friends into the same room?</summary><p>Choose Create room, give it a name and select Online. Pick 2 to 16 seats, including yours. For a private table, use Invite to share the full link. Friends who have Cards can also use the code under Join room. Keep the host’s game open while you play.</p></details>
+   <details><summary>Does everyone need the launcher?</summary><p>Only the host needs the Windows game. Guests can open the host’s full online invite link in a browser. If you’re all on the same network, you can use a LAN room and its LAN link instead.</p></details>
+   <details><summary>How do I get updates?</summary><p>The launcher checks when you open it. Choose Update to install the latest game and launcher together. You can read the changes under What’s new.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot">
+ <a class="brand" href="#overview" aria-label="SHA3STUDIOS home"><svg aria-hidden="true"><use href="#studio"/></svg><img src="assets/sha3studios.svg" alt="SHA3STUDIOS" width="160" height="20"></a>
+ <span>© 2026 SHA3STUDIOS</span>
+ <a class="foot-dl" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+</div></footer>
+<dialog id="viewer" aria-label="Gameplay screenshots">
+  <div class="viewer-head"><div role="group" aria-label="Choose a screenshot"><button data-shot="0" aria-pressed="true">Free play</button><button data-shot="1" aria-pressed="false">Blackjack</button><button data-shot="2" aria-pressed="false">Texas Hold’em</button></div>
+  <button id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <img id="large" width="1440" height="810" alt="">
+</dialog>
+</body>
+</html>
+
+<!-- SHA3STUDIOS Cards website v1 -->
