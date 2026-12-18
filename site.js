@@ -124,15 +124,16 @@ document.addEventListener('keydown',e=>{
   if (e.key==='Escape' && header.classList.contains('expanded')){setMenu(false);menu.focus()}
 });
 header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))setMenu(false)});
+let highlighted=nav.find(a=>a.hasAttribute('aria-current'));
 function currentSection(){
   header.classList.toggle('solid',window.scrollY>25);
   const threshold=Math.min(window.innerHeight*.34,300);
   let active=nav.filter(link=>$(link.hash).getBoundingClientRect().top<=threshold).pop()||nav[0];
   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3) active=nav.at(-1);
-  for(const a of nav) {
-    if(a===active) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  }
+  if(highlighted===active)return;
+  highlighted?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  highlighted=active;
 }
 addEventListener('scroll',currentSection,{passive:true});
 addEventListener('resize',currentSection);
@@ -228,19 +229,20 @@ async function refreshRelease(){
       {credentials:'omit',signal:timeout.signal,referrerPolicy:'no-referrer'});
     if(!res.ok)return;
     const release=await res.json(),asset=release.assets?.find(a=>a.name==='CardsLauncher.exe');
-    if(!asset||!Number.isSafeInteger(asset.size)||asset.size<1||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))return;
+    if(release.draft||release.prerelease||!asset||!Number.isSafeInteger(asset.size)||asset.size<1||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))return;
     // Cached GitHub responses can lag behind the site when a new launcher ships.
     const bundled=$('[data-tag]').dataset.tag;
     if(release.tag_name.localeCompare(bundled,'en',{numeric:true})<0)return;
     const date=new Date(release.published_at);
     if(!Number.isFinite(+date)||date<new Date('2026-12-17T00:00Z'))return;
-    const notes=(release.body||'').split(/\r?\n/).map(s=>s.trim().replace(/^(?:[•*-]|#+)\s+/, '')).filter(Boolean);
-    const lineItems=(notes.length?notes:['Open the release history for details.']).map(note=>{
+    const notes=(release.body||'').split(/\r?\n/).map(s=>s.trim().replace(/^(?:[•*-]|#+)\s+/, '').replace(/\*\*([^*]+)\*\*/g,'$1')).filter(Boolean);
+    if(!notes.length&&release.tag_name!==bundled)notes.push('Open the release history for details.');
+    const lineItems=notes.map(note=>{
       const li=document.createElement('li');
       li.textContent=note;
       return li;
     });
-    $('#notes').replaceChildren(...lineItems);
+    if(lineItems.length)$('#notes').replaceChildren(...lineItems);
     const label=release.tag_name===bundled ? $('[data-tag]').textContent :
       (/^v\.\d+(?:\.\d+)?$/.test(release.name) ? release.name : release.tag_name);
     all('[data-release]').forEach(el=>el.textContent=label);

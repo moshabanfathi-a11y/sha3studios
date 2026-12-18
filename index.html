@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cards | SHA3STUDIOS</title>
-<meta name="description" content="Download CARDS Friends Edition for Windows. Play eleven games for free with friends, including Phase 10, Egyptian Skrew and Draw &amp; Guess for up to 20 players.">
+<meta name="description" content="Play eleven games for free on Windows. Build a run in Phase 10, trade cards in Egyptian Skrew or sketch clues for up to 19 friends in Draw &amp; Guess.">
 <meta name="theme-color" content="#050e20">
 <meta property="og:title" content="Cards by SHA3STUDIOS">
-<meta property="og:description" content="Bring your friends and your house rules. Play for free on Windows.">
+<meta property="og:description" content="Play CARDS Friends Edition for free on Windows. Try the new tables for Phase 10 and Egyptian Skrew, then take turns sketching in Draw &amp; Guess.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css?v=1.0.3">
+<link rel="stylesheet" href="style.css?v=1.0.4">
 <script defer src="assets/sound.js"></script>
-<script defer src="site.js?v=1.0.3"></script>
+<script defer src="site.js?v=1.0.4"></script>
 </head>
 <body data-screen="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -48,7 +48,7 @@
      <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
      <button type="button" class="btn secondary" id="preview"><svg aria-hidden="true"><use href="#gallery"/></svg>View gameplay</button>
     </div>
-    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.3">v.26</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
+    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.4">v.27</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
    </div>
    <div class="showcase">
     <div class="fan" aria-hidden="true">
@@ -66,33 +66,102 @@
   </div>
  </section>
  <section class="wrap new-games" id="gameplay" aria-labelledby="new-title">
-   <div class="label" id="new-title">New on page 2</div>
+   <div class="label">Game selection · Page 2</div>
+   <h2 id="new-title">Pick your next table</h2>
    <div class="trio">
     <article>
-     <svg aria-hidden="true" viewBox="0 0 100 72">
-       <g stroke="#fdeecf" stroke-width="2.5"><rect transform="rotate(-21 44 56)" x="19" y="5" width="36" height="54" rx="5" fill="#df4c6b"/><rect x="32" y="5" width="36" height="54" rx="5" fill="#2f7ed9"/><rect transform="rotate(21 53 56)" x="45" y="5" width="36" height="54" rx="5" fill="#138374"/></g>
-       <g transform="rotate(21 53 56)" stroke-width="3.5" stroke="#fff"><path d="m51 26 5-5v21m-4 0h8"/><ellipse cx="69" cy="31.5" rx="5.8" ry="10.5"/></g>
-     </svg>
-     <div><span>2–6 players</span><h3>Phase 10</h3><p>Build sets and runs. Lay down your phase, then add to other players’ groups to empty your hand.</p></div>
-    </article>
-    <article>
-     <svg aria-hidden="true" viewBox="0 0 100 72" stroke="#ffc56b">
-       <path d="M11 38 36 11H56L88 38 56 63H36Z" fill="#15365a" stroke-width="2.5"/>
-       <path d="M14 30Q36-1 72 16L90 12M12 41Q53 14 83 41Q53 62 12 41Z" stroke-width="3" stroke="#ffd48c"/>
-       <circle cx="49" cy="39" r="10" fill="#f9b549" stroke="none"/><circle cx="49" cy="39" r="6" fill="#081829" stroke="none"/><circle cx="52" cy="36" r="2" fill="#fff" stroke="none"/>
-       <path d="M49 53V68M60 52Q75 68 85 57Q90 47 80 52" stroke-width="2.5" stroke="#ffc56b"/>
-     </svg>
-     <div><span>2–6 players</span><h3>Egyptian Skrew <bdi lang="ar">سكرو</bdi></h3><p>Remember two of your four cards. Make a blind swap or match a discard out of turn to lower your score.</p></div>
-    </article>
-    <article>
-     <svg aria-hidden="true" viewBox="0 0 100 72">
-       <path d="M67 54C48 68 7 63 10 37S51 7 58 20 34 46 26 30M22 9 20 4M10 14 5 12M71 41l13 6" stroke-width="3" stroke="#93e5ff"/>
-       <g stroke="#0a2140" stroke-width="2.5" transform="rotate(42 69 35)">
-        <rect x="60" y="1" width="18" height="51" fill="#ffc565" rx="4"/><path d="M60 13V6Q60 1 65 1H73Q78 1 78 6V13Z" fill="#ff6684"/>
-        <path d="M60 50 69 69 78 50Z" fill="#fff1d7"/><path d="M65 61 69 69 73 61Z" fill="#0b2750"/><path d="M66 17V45" stroke-width="3" stroke="#ffeca6"/>
+     <svg class="scene phase" aria-hidden="true" viewBox="0 0 360 174">
+       <defs>
+        <g id="number">
+         <rect x="-42" y="-61" width="84" height="122" rx="8" fill="#f9f7ef"/>
+         <rect x="-38" y="-57" width="76" height="114" rx="5" fill="currentColor"/>
+         <path d="M-38 9Q5 27 38-33V57H-38Z" opacity=".1" fill="#00143f"/>
+         <g transform="rotate(16)" stroke="#fff" fill="none"><ellipse rx="32" ry="44" stroke-width="1.3"/><ellipse rx="29" ry="41" stroke-width="4"/></g>
+        </g>
+        <g id="four"><path d="M5 20V-20L-15 7H14"/></g>
+        <g id="five"><path d="M12-19H-10L-12-1C15-17 22 18 1 19Q-8 20-13 15"/></g>
+        <path id="six" d="M10-18Q-12-24-12 6C-12 24 13 24 13 7S-12-8-12 7"/>
+        <path id="seven" d="M-13-18H13L-5 19"/>
+       </defs>
+       <g class="rail" stroke="#9ce2d5"><path d="M0 8H360M0 166H360"/><circle cx="180" cy="87" r="145"/><circle cx="180" cy="87" r="149"/></g>
+       <g class="index" transform="translate(95 100) rotate(-17)" color="#db334e">
+         <use href="#number"/><use href="#four"/><use href="#four" transform="translate(-29 -45) scale(.31)"/>
+       </g>
+       <g class="index" transform="translate(151 86) rotate(-6)" color="#2471d7">
+         <use href="#number"/><use href="#five"/><use href="#five" transform="translate(-29 -45) scale(.31)"/>
+       </g>
+       <g class="index" transform="translate(208 86) rotate(6)" color="#12844f">
+         <use href="#number"/><use href="#six"/><use href="#six" transform="translate(-29 -45) scale(.31)"/>
+       </g>
+       <g class="index" transform="translate(264 100) rotate(17)" color="#eda619">
+         <g class="lift"><use href="#number"/><use href="#seven"/><use href="#seven" transform="translate(-29 -45) scale(.31)"/><use href="#seven" transform="translate(29 45) scale(-.31)"/></g>
        </g>
      </svg>
-     <div><span>2–20 players</span><h3>Draw &amp; Guess</h3><p>Sketch a clue while your friends race the clock. Play in English or Arabic, or bring your own list of words.</p></div>
+     <div><span>2–6 players</span><h3>Phase 10</h3><p>Plan a run in private while your friends play. On your turn, drag your phase to the table and add cards to anyone’s sets or runs.</p></div>
+    </article>
+    <article>
+     <svg class="scene skrew" aria-hidden="true" viewBox="0 0 360 174">
+       <defs>
+        <path id="rays" d="M0 18Q16 15 18 0M0 20 4 27M4 19 11 28M8 18 17 27M11 16 22 24M14 14 25 19M16 11 28 14M17 7 28 8M18 4 27 3" stroke="currentColor" fill="none" stroke-width=".85"/>
+        <g id="sk-paper"><rect width="85" height="125" x="-42.5" y="-62.5" fill="#fffcf8" rx="7"/><rect width="73" height="113" x="-36.5" y="-56.5" rx="3" fill="currentColor"/></g>
+        <g id="corners" color="#fff4e1"><use href="#rays" transform="translate(-36 -56)"/><use href="#rays" transform="translate(36 -56) scale(-1 1)"/><use href="#rays" transform="translate(-36 56) scale(1 -1)"/><use href="#rays" transform="translate(36 56) scale(-1)"/></g>
+        <g id="sk-back" color="#35245b"><use href="#sk-paper"/><use href="#corners"/>
+         <g fill="#ffc755" stroke="none" font-family="Tahoma,Arial,sans-serif" font-size="20" font-weight="bold" text-anchor="middle" lang="ar" direction="rtl">
+          <text y="-11" transform="rotate(-8)">سكرو</text><text y="-11" transform="rotate(172)">سكرو</text>
+         </g>
+        </g>
+        <path id="sk-star" d="M0-10 2-3 10 0 2 3 0 10-2 3-10 0-2-3Z" fill="#f6c46f"/>
+       </defs>
+       <g class="rail" stroke="#ffb956">
+         <path d="M0 9H360M0 165H360M0 14H360M0 160H360M63 0 9 87 63 174M297 0 351 87 297 174"/>
+         <circle cx="180" cy="87" r="146" stroke-dasharray="2 3"/>
+       </g>
+       <use href="#sk-star" x="52" y="73"/><use href="#sk-star" transform="translate(308 104) scale(.72)"/>
+       <use class="paper" href="#sk-back" transform="translate(112 91) rotate(-13)"/>
+       <use class="paper" href="#sk-back" transform="translate(180 84) rotate(-2)"/>
+       <g class="paper" transform="translate(247 93) rotate(12)">
+        <g class="lift" color="#268a56">
+          <use href="#sk-paper"/><use href="#corners"/>
+          <g fill="#fff6de" stroke="none" transform="rotate(-8)">
+            <text x="0" y="-8" font-family="Tahoma,Arial,sans-serif" font-size="19" font-weight="bold" text-anchor="middle" lang="ar" direction="rtl">سكرو</text>
+            <path d="M-23 3H-5L-3 5H18L23 6V8L18 9H-3L-5 11H-23Z"/>
+            <text x="2" y="24" font-family="Tahoma,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" lang="ar" direction="rtl">درايفر</text>
+          </g>
+        </g>
+       </g>
+     </svg>
+     <div><span>2–6 players</span><h3>Egyptian Skrew <bdi lang="ar" dir="rtl">سكرو</bdi></h3><p>Peek at two cards, then play from memory. Swap blind or throw a match out of turn. Get it wrong and you’ll pick up a penalty card.</p></div>
+    </article>
+    <article>
+     <svg class="scene draw" aria-hidden="true" viewBox="0 0 360 174">
+       <g class="paper" transform="translate(175 87) rotate(-5)">
+        <rect x="-119" y="-63" width="238" height="134" rx="7" fill="#c6d4e4"/>
+        <rect x="-119" y="-66" width="238" height="134" rx="7" fill="#fffcf4"/>
+        <g stroke="#203456" stroke-width="4">
+          <path d="M-48 8Q-56-22-49-41L-26-27Q3-35 23-26L45-42Q51-28 44 6C47 53-50 46-48 8Z" fill="#ffbe57"/>
+          <path d="M-43-31L-39-14-30-21ZM40-31 37-14 28-20Z" stroke="none" fill="#f67b75"/>
+          <path d="M-26 2q6-9 12 0M11 1q7-10 12 0M-11 14q6 7 10-1 3 7 10 1M-4 9h6l-3 4Z"/>
+          <path d="M-36 10-63 7M-35 15-62 21M33 10 60 6M34 15 57 21M-13-28-11-19M-3-29-1-17M8-29 8-20" stroke-width="3"/>
+          <path d="M-28 11h3M22 10h3" stroke="#f67b75" stroke-width="6"/>
+          <path d="M-72-35v15M-79-27h14M63 28v12M57 34h12" stroke="#18b0a3" stroke-width="3"/>
+          <path class="heart" pathLength="1" d="M74-12C44-32 64-48 73-32 86-49 100-34 74-12Z" stroke="#f05272"/>
+        </g>
+       </g>
+       <g class="paper" transform="translate(64 42) rotate(8)">
+         <rect x="-13" y="-13" width="26" height="105" rx="13" fill="#f5faff"/>
+         <circle r="8" fill="#213458"/><circle cy="20" r="8" fill="#ffbe57"/><circle cy="40" r="8" fill="#17ad9f"/><circle cy="60" r="8" fill="#6c61be"/><circle cy="80" r="8" fill="#f05272"/>
+       </g>
+       <g class="paper" transform="translate(250 73) rotate(28)">
+        <g class="pencil">
+         <rect x="-10" y="-100" width="20" height="82" rx="4" fill="#f6ac23"/>
+         <path d="M-10-88V-97Q-10-102-5-102H5Q10-102 10-97V-88Z" fill="#ff6983"/>
+         <path d="M-10-80H10V-89H-10Z" fill="#a9bad2"/>
+         <path d="M-10-20 0 0 10-20" fill="#f7d69f"/><path d="M-4-8 0 0 4-8" fill="#f05272"/>
+         <path d="M-7-79H-2V-21H-7Z" fill="#ffdf74"/>
+        </g>
+       </g>
+     </svg>
+     <div><span>2–20 players</span><h3>Draw &amp; Guess</h3><p>Sketch with a mouse or pen, fill in the colors and watch your friends guess in English or Arabic. Relive the match in the drawing gallery.</p></div>
     </article>
    </div>
  </section>
@@ -116,16 +185,14 @@
     <div>
      <div class="label">Patch notes</div>
      <h2>What’s new</h2>
-     <p class="stamp"><span data-release>v.26</span> <time datetime="2026-12-18">December 18, 2026</time></p>
+     <p class="stamp"><span data-release>v.27</span> <time datetime="2026-12-18">December 18, 2026</time></p>
      <a href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases" class="history">All releases on GitHub</a>
     </div>
     <ul id="notes">
-     <li>Page 2 brings three new games. Your original eight tables stay on page 1.</li>
-     <li>Phase 10 for 2–6 players. Arrange sets and runs, hit other players’ groups and race through ten phases.</li>
-     <li>Egyptian Skrew (سكرو) for 2–6. Memorize your cards, trade blind and match out of turn. Pick 3, 5 or 7 rounds.</li>
-     <li>Draw &amp; Guess for 2–20 friends. Sketch live, guess in English or Arabic and try custom words, hidden prompts or combinations.</li>
-     <li>Try Phase 10 and Skrew against bots. Watch a match in progress and join the next deal.</li>
-     <li>Online hosting gives new addresses longer to connect. Friends on the same Wi-Fi can check an invite without using up join attempts.</li>
+     <li>Phase 10 lets you arrange cards and prepare groups privately between turns. Drag a phase or add to a set. Try a shorter race or ten rounds where everyone advances.</li>
+     <li>Egyptian Skrew has illustrated cards, private looks and hands-on blind swaps. Match a discard even out of turn. Mistakes still cost a penalty.</li>
+     <li>Draw &amp; Guess adds pen pressure, finer brush control and a gallery of the drawings you saw during the match.</li>
+     <li>Open Table view to zoom, tilt or resize cards. Hide extra controls with Focus. Adjust the new sounds separately in Settings.</li>
     </ul>
    </div>
  </section>
@@ -133,7 +200,9 @@
   <div><div class="label">FAQ</div><h2>Before you play</h2></div>
   <div class="answers">
    <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack and Texas Hold’em have no cash value.</p></details>
-   <details><summary>Where are the new games?</summary><p>Open Play, choose Create room and use the right arrow to reach page 2. You can also play Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
+   <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
+   <details><summary>How can I see the cards up close?</summary><p>In Phase 10 or Egyptian Skrew, open Table view to zoom in, tilt the table or make the cards bigger. Turn on Focus to hide extra controls. Your friends keep their own view.</p></details>
+   <details><summary>Can we use our own words in Draw &amp; Guess?</summary><p>Yes. The host can add a custom list before starting the match. You can also play with the built-in English or Arabic words.</p></details>
    <details><summary>How do I install it?</summary><p>Open CardsLauncher.exe on a 64-bit Windows PC. Choose Install game, pick a folder and click Install. When it finishes, choose Launch. The Tutorial walks you through the controls.</p></details>
    <details><summary>How do I get my friends into the same room?</summary><p>Choose Play, then Create room. Name your room, pick a game and select Online. For a private table, choose Private and share the invite with your friends. They can paste the link or code into Join room. Keep the host’s game open while you play.</p></details>
    <details><summary>Does everyone need the launcher?</summary><p>For online play, have everyone update Cards through the Windows launcher before joining. If you’re all on the same network, you can also host a LAN room and share its full LAN link.</p></details>
