@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cards | SHA3STUDIOS</title>
-<meta name="description" content="Play eleven games for free on Windows. Build a run in Phase 10, trade cards in Egyptian Skrew or sketch clues for up to 19 friends in Draw &amp; Guess.">
+<meta name="description" content="Play twelve games for free on Windows. Solve Hangman puzzles in English or Arabic, sketch clues in Draw &amp; Guess or deal your own game at the Free Table.">
 <meta name="theme-color" content="#050e20">
 <meta property="og:title" content="Cards by SHA3STUDIOS">
-<meta property="og:description" content="Play CARDS Friends Edition for free on Windows. Try the new tables for Phase 10 and Egyptian Skrew, then take turns sketching in Draw &amp; Guess.">
+<meta property="og:description" content="Play CARDS Friends Edition for free on Windows. Try Hangman solo or with up to seven friends, set your turn timer and play at your own pace.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css?v=1.0.4">
+<link rel="stylesheet" href="style.css?v=1.0.5">
 <script defer src="assets/sound.js"></script>
-<script defer src="site.js?v=1.0.4"></script>
+<script defer src="site.js?v=1.0.5"></script>
 </head>
 <body data-screen="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -43,12 +43,12 @@
    <div class="intro">
     <div class="edition"><svg aria-hidden="true"><use href="#shuffle"/></svg>Friends Edition</div>
     <h1><img alt="Cards" src="assets/cards.svg" width="782" height="197"></h1>
-    <p>Get your friends together for a night of cards, board games and drawing. Pick from eleven games or deal one of your own.</p>
+    <p>Get your friends together for a night of cards, board games and word puzzles. Pick from twelve games or deal one of your own.</p>
     <div class="buttons">
      <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
      <button type="button" class="btn secondary" id="preview"><svg aria-hidden="true"><use href="#gallery"/></svg>View gameplay</button>
     </div>
-    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.4">v.27</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
+    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.5">v.28</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
    </div>
    <div class="showcase">
     <div class="fan" aria-hidden="true">
@@ -68,7 +68,7 @@
  <section class="wrap new-games" id="gameplay" aria-labelledby="new-title">
    <div class="label">Game selection · Page 2</div>
    <h2 id="new-title">Pick your next table</h2>
-   <div class="trio">
+   <div class="tables">
     <article>
      <svg class="scene phase" aria-hidden="true" viewBox="0 0 360 174">
        <defs>
@@ -163,6 +163,32 @@
      </svg>
      <div><span>2–20 players</span><h3>Draw &amp; Guess</h3><p>Sketch with a mouse or pen, fill in the colors and watch your friends guess in English or Arabic. Relive the match in the drawing gallery.</p></div>
     </article>
+    <article>
+     <svg class="scene hangman" aria-hidden="true" viewBox="0 0 360 174">
+       <defs>
+        <linearGradient id="walnut" x2="0" y2="1"><stop stop-color="#ecba80"/><stop offset=".3" stop-color="#b87341"/><stop offset="1" stop-color="#834a32"/></linearGradient>
+        <linearGradient id="slate" x2="0.8" y2=".7"><stop stop-color="#245849"/><stop offset="1" stop-color="#0e3235"/></linearGradient>
+        <path id="life" d="M0 6C-4 3-10-1-6-5Q-3-8 0-4Q4-8 7-4C9 0 4 4 0 6Z"/>
+       </defs>
+       <g class="rail" stroke="#ffd992"><path d="M0 10H360M0 164H360"/><circle cx="180" cy="87" r="151"/><circle cx="180" cy="87" r="156"/></g>
+       <g class="paper" transform="translate(180 86) rotate(-4)">
+        <rect x="-133" y="-69" width="266" height="140" rx="9" fill="url(#walnut)"/>
+        <rect x="-129" y="-65" width="258" height="131" rx="6" stroke="#93502d" stroke-width="1"/>
+        <rect x="-124" y="-60" width="248" height="121" rx="3" fill="url(#slate)" stroke="#67371e"/>
+        <g stroke="#fff8df" stroke-width="2.6">
+          <path d="M-114 44q45-4 91 0m-85 5 47 1m-39-8 1-86 59 1v17m-59 5 21-21"/>
+          <path d="M-40-25c-16-1-16 22 0 22s15-22 0-22m0 23v22m0-18-14 10m14-10 13 10"/>
+          <path stroke="#f5cc88" d="M-79-23q-10 12 4 18c-16 5-22-15-4-18Zm5 39v9m-5-4h10m45-54v7m-3-3h6" stroke-width="1.6"/>
+          <path d="M-8 16H8m9 0h16m9 0h16m9 0h16m9 0h16M7-10C-10-18-15 15 6 9m11 1 8-22 8 22M21 3h9M69-12v22c20 1 20-22 0-22m37 2c-16-8-18 7-6 9s8 15-7 9"/>
+          <path class="answer" d="M44 10v-22c18-2 18 12 0 11m5 0 9 11" stroke="#ffd58c" pathLength="1"/>
+        </g>
+        <g fill="#ff977c" transform="translate(-4 -35)"><use href="#life"/><use href="#life" x="22"/></g>
+        <g fill="none" stroke="#badaca" transform="translate(40 -35)"><use href="#life"/><use href="#life" x="22"/><use href="#life" x="44"/><use href="#life" x="66"/></g>
+        <path d="M63 57h27m5 0h17" stroke="#fff8df" stroke-width="6"/>
+       </g>
+     </svg>
+     <div><span>1–8 players</span><h3>Hangman</h3><p>Use the clue to guess a letter or solve the whole word in English or Arabic. Everyone shares the same chances. Finish the word for five bonus points.</p></div>
+    </article>
    </div>
  </section>
  <section class="wrap block game">
@@ -171,7 +197,7 @@
     <h2>Your table, your rules.</h2>
     <div class="modes" role="group" aria-label="Game modes">
      <button data-mode="0" aria-pressed="true"><span class="suit" aria-hidden="true">♠</span>Free play</button>
-     <p>Deal from one deck or several. Take out any cards, make piles and keep score your way. Save your setup for next time.</p>
+     <p>Deal from one deck or several. A card you play at the top right lands at the bottom left for the friend across from you. Both of you can read it upright.</p>
      <button data-mode="1" aria-pressed="false"><span class="suit red" aria-hidden="true">♥</span>Blackjack</button>
      <p hidden>Place a bet with play chips and take on the dealer. Hit, stand or double down as you get as close to 21 as you dare.</p>
      <button data-mode="2" aria-pressed="false"><span class="suit" aria-hidden="true">♣</span>Texas Hold’em</button>
@@ -185,14 +211,16 @@
     <div>
      <div class="label">Patch notes</div>
      <h2>What’s new</h2>
-     <p class="stamp"><span data-release>v.27</span> <time datetime="2026-12-18">December 18, 2026</time></p>
+     <p class="stamp"><span data-release>v.28</span> <time datetime="2026-12-18">December 18, 2026</time></p>
      <a href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases" class="history">All releases on GitHub</a>
     </div>
     <ul id="notes">
-     <li>Phase 10 lets you arrange cards and prepare groups privately between turns. Drag a phase or add to a set. Try a shorter race or ten rounds where everyone advances.</li>
-     <li>Egyptian Skrew has illustrated cards, private looks and hands-on blind swaps. Match a discard even out of turn. Mistakes still cost a penalty.</li>
-     <li>Draw &amp; Guess adds pen pressure, finer brush control and a gallery of the drawings you saw during the match.</li>
-     <li>Open Table view to zoom, tilt or resize cards. Hide extra controls with Focus. Adjust the new sounds separately in Settings.</li>
+     <li>Hangman joins page 2. Play solo, with bots or with up to seven friends. Pick English or Arabic, follow the clue and guess a letter or solve the word. Try the new tutorial to learn scoring.</li>
+     <li>Open Game settings before you start to choose turn times and house rules. Hosts can also make changes in the lobby.</li>
+     <li>Monopoly starts at a relaxed pace. Flick the dice, drag your token to the highlighted space and pull Chance or Community Chest cards yourself. Choose Normal or Quick for faster play.</li>
+     <li>Free Table now mirrors card and deck positions across the table. Cards stay upright, and you can follow a moving pile all the way to its new spot.</li>
+     <li>All 12 games now follow your theme. Monopoly Deal has larger draw and discard piles.</li>
+     <li>Ambient loops and drawing sounds are gone. Music and game cues stay on your existing volume settings.</li>
     </ul>
    </div>
  </section>
@@ -200,7 +228,8 @@
   <div><div class="label">FAQ</div><h2>Before you play</h2></div>
   <div class="answers">
    <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack and Texas Hold’em have no cash value.</p></details>
-   <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
+   <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Hangman, Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
+   <details><summary>Can I play Hangman by myself?</summary><p>Yes. Choose Play offline, select Hangman on page 2 and set the bot count to zero. Pick English or Arabic in Game settings.</p></details>
    <details><summary>How can I see the cards up close?</summary><p>In Phase 10 or Egyptian Skrew, open Table view to zoom in, tilt the table or make the cards bigger. Turn on Focus to hide extra controls. Your friends keep their own view.</p></details>
    <details><summary>Can we use our own words in Draw &amp; Guess?</summary><p>Yes. The host can add a custom list before starting the match. You can also play with the built-in English or Arabic words.</p></details>
    <details><summary>How do I install it?</summary><p>Open CardsLauncher.exe on a 64-bit Windows PC. Choose Install game, pick a folder and click Install. When it finishes, choose Launch. The Tutorial walks you through the controls.</p></details>

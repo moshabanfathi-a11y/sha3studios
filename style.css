@@ -70,7 +70,7 @@ h1 img{width:100%;filter:drop-shadow(0 8px 18px #0003)}
 #dots button[aria-pressed=true]:after{background:#9be9ff;box-shadow:0 0 0 3px #a5edff33,0 0 8px #70e4ff66}#dots button:hover:after{background:#fff}
 .block{padding-block:clamp(76px,7.4vw,124px)}
 .new-games{padding-block:42px clamp(40px,4vw,60px);border-bottom:1px solid var(--stroke)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4%;margin-top:34px}
+.tables{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 2.55%;margin-top:34px}
 .scene{
  display:block;width:100%;height:auto;aspect-ratio:360/174;stroke:none;overflow:hidden;margin-bottom:20px;
  border-radius:14px;outline:1px solid #cfe4ff36;outline-offset:-1px;box-shadow:0 12px 27px #0002,inset 0 0 35px #0508243d;
@@ -79,19 +79,20 @@ h1 img{width:100%;filter:drop-shadow(0 8px 18px #0003)}
 .phase{--felt:#296283;--rail:#1a2654}
 .skrew{--felt:#198c80;--rail:#09414a}
 .draw{--felt:#b682b5;--rail:#4c367f}
+.hangman{--felt:#bc7143;--rail:#6a2f3e}
 .rail{opacity:.35;stroke-width:1}
 .scene .paper,.scene .index{filter:drop-shadow(0 1.7px .3px #aaa5a1) drop-shadow(0 5px 5px #0309146b)}
 .scene .index>use:not([href="#number"]),.scene .lift>use:is([href="#seven"]){stroke:#fff;stroke-width:7}
-.trio span{color:var(--cyan);font-size:.9rem;font-weight:600}
-.trio h3{margin:.18em 0 .35em;font-size:clamp(1.26rem,1.8vw,1.68rem);font-weight:620;line-height:1.3}
-.trio bdi{margin-left:.14em;font-family:Tahoma,Arial,sans-serif;font-size:.9em}
-.trio p{color:var(--sub);line-height:1.67;text-wrap:pretty}
+.tables span{color:var(--cyan);font-size:.9rem;font-weight:600}
+.tables h3{margin:.18em 0 .35em;font-size:clamp(1.26rem,1.8vw,1.68rem);font-weight:620;line-height:1.3}
+.tables bdi{margin-left:.14em;font-family:Tahoma,Arial,sans-serif;font-size:.9em}
+.tables p{color:var(--sub);line-height:1.67;text-wrap:pretty}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .scene .lift{transition:transform .33s cubic-bezier(.22,.8,.23,1)}
- .trio article:hover .lift{transform:translate(4px,-9px) rotate(4deg)}
- .trio article:hover .skrew .lift{transform:translate(8px,-10px) rotate(-6deg)}
- .trio article:hover .heart{animation:sketch .9s ease-out}
- .trio article:hover .pencil{animation:tip .9s ease-out}
+ .tables article:hover .lift{transform:translate(4px,-9px) rotate(4deg)}
+ .tables article:hover .skrew .lift{transform:translate(8px,-10px) rotate(-6deg)}
+ .tables article:hover :is(.heart,.answer){animation:sketch .9s ease-out}
+ .tables article:hover .pencil{animation:tip .9s ease-out}
 }
 @keyframes sketch{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @keyframes tip{0%,100%{transform:translate(-7px,-12px)}25%{transform:translate(-34px,-22px) rotate(-6deg)}50%{transform:translate(-18px,-28px)}75%{transform:translate(-9px,-39px) rotate(8deg)}}
@@ -130,6 +131,7 @@ dialog::backdrop{background:#010812e8;backdrop-filter:blur(7px)}body:has(dialog[
  .btn{padding-inline:17px}.buttons{gap:11px}
  .game{gap:5%;grid-template-columns:37fr 58fr}
 }
+@media(max-width:1150px){.tables{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%}}
 @media(max-width:1040px){
  .brand img{width:130px}.brand svg{width:27px}.mast{width:92%}
  nav{gap:24px}nav a{font-size:.92rem}
@@ -151,7 +153,7 @@ dialog::backdrop{background:#010812e8;backdrop-filter:blur(7px)}body:has(dialog[
  .expanded nav{display:block}nav a{min-height:51px;font-size:1rem}nav a[aria-current]{color:var(--cyan)}nav a:after{display:none}
  #overview{padding:calc(var(--nav) + 55px) 0 90px;min-height:620px}
  #overview:before{background:linear-gradient(90deg,#050f27a6,#050f2700 80%),linear-gradient(0deg,var(--base),#060f2000 19%)}
- .trio{gap:3%}.trio p{font-size:.96rem}.scene{border-radius:9px;margin-bottom:15px}
+ .tables{column-gap:3%}.tables p{font-size:.96rem}.scene{border-radius:9px;margin-bottom:15px}
  .intro{margin:0}.buttons{align-items:start;margin-top:22px}.btn{font-size:.975rem;padding-inline:20px}
  .secondary{border:none;background:none;backdrop-filter:none;padding-left:0;min-height:44px}
  .buttons{margin-bottom:10px}.game,.split{grid-template-columns:1fr;gap:30px}
@@ -168,8 +170,8 @@ dialog::backdrop{background:#010812e8;backdrop-filter:blur(7px)}body:has(dialog[
  .intro{display:contents;text-align:center}
  .sky{object-position:80% center;height:80%}
  #overview:before{background:linear-gradient(0deg,var(--base) 20%,#03152cf2 31%,#03162b4d 49%,transparent 61%,#00112873 90%)}
- .new-games{padding-top:28px}.trio{grid-template-columns:1fr;gap:34px;margin-top:20px}
- .trio article{display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:center}.scene{margin-bottom:0}
+ .new-games{padding-top:28px}.tables{grid-template-columns:1fr;gap:34px;margin-top:20px}
+ .tables article{display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:center}.scene{margin-bottom:0}
  .edition{font-size:.78rem;gap:10px;order:1}.edition:after{display:none}.edition svg{width:21px;height:21px}
  h1{width:min(78vw,370px);margin:-8px 0 0;order:2}
  .showcase{width:min(83vw,390px);order:3;margin:5px 0 0}
@@ -186,7 +188,7 @@ dialog::backdrop{background:#010812e8;backdrop-filter:blur(7px)}body:has(dialog[
  .viewer-head{padding:7px 8px}.viewer-head,.viewer-head>div{gap:6px}.viewer-head button{font-size:.875rem;padding:9px 5px}#close{padding-inline:5px}
 }
 @media(max-width:560px){
- .trio article{display:block}.scene{margin-bottom:14px;border-radius:12px}.trio h3{font-size:1.45rem}
+ .tables article{display:block}.scene{margin-bottom:14px;border-radius:12px}.tables h3{font-size:1.45rem}
 }
 @media(max-width:380px){
  .new-games .label{font-size:.78rem;letter-spacing:.15em}
