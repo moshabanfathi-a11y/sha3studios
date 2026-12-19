@@ -97,7 +97,7 @@ sound.onclick=()=>{
   if(enabled) CardSound.unlock();
   sound.setAttribute('aria-pressed',String(enabled));
   sound.querySelector('span').textContent=enabled?'Sound on':'Sound off';
-  sound.title=enabled?'Mute soundtrack':'Play the Cards soundtrack';
+  sound.title=enabled?'Mute soundtrack':'Play the CARDS soundtrack';
 };
 cardsTable($('.sky'));
 // The name picker, hero and enlarged viewer use the same order as Create room.
@@ -237,13 +237,18 @@ async function refreshRelease(){
     if(!notes.length&&release.tag_name!==bundled)notes.push('Open the release history for details.');
     const lineItems=notes.map(note=>{
       const li=document.createElement('li');
-      li.textContent=note;
-      if(/^In development\b/i.test(note))li.className='development';
+      const topic='3D development';
+      if(note.startsWith(topic+' · ')){
+        li.className='development';
+        const heading=document.createElement('strong');
+        heading.textContent=topic;
+        li.append(heading,note.slice(topic.length));
+      }else li.textContent=note;
       return li;
     });
     if(lineItems.length)$('#notes').replaceChildren(...lineItems);
     const label=release.tag_name===bundled ? $('[data-tag]').textContent :
-      (/^v\.\d+(?:\.\d+)?$/.test(release.name) ? release.name : release.tag_name);
+      (/^v\.\d+(?:\.\d+)?(?: BETA)?$/.test(release.name) ? release.name : release.tag_name);
     all('[data-release]').forEach(el=>el.textContent=label);
     $('#size').textContent=(asset.size/1048576).toFixed(1)+' MB';
     $('time').dateTime=date.toISOString().slice(0,10);
