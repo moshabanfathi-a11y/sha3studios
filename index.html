@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cards | SHA3STUDIOS</title>
-<meta name="description" content="Browse 15 games for Windows. Bid in Dagesh, play Golden with friends or bots, or deal your own game at the Free Table.">
+<title>CARDS for Windows | SHA3STUDIOS</title>
+<meta name="description" content="Get the free CARDS launcher for 64-bit Windows. Install and update all 15 games, invite friends to a private table or play offline with bots.">
 <meta name="theme-color" content="#123577">
 <meta property="og:title" content="Cards by SHA3STUDIOS">
-<meta property="og:description" content="Play CARDS for free on Windows. Explore the games, choose a table and invite your friends.">
+<meta property="og:description" content="Bring your friends to the table. Download the CARDS launcher for 15 games in one Windows app.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css?v=1.0.10">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 <script defer src="assets/sound.js"></script>
-<script defer src="site.js?v=1.0.10"></script>
+<script defer src="site.js?v=1.1.0"></script>
 </head>
 <body data-screen="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -44,12 +44,13 @@
   <div class="wrap hero">
    <div class="intro">
     <h1><img alt="Cards" src="assets/cards.svg?v=1.0.9-blue#porcelain" width="782" height="197"></h1>
-    <p>Bring your friends to the table. Pick from 15 games, play against bots or deal a game of your own.</p>
+    <p>Bring your friends to the table. Play 15 games in one Windows app, take on bots or deal a game of your own.</p>
     <div class="buttons">
-     <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+     <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download launcher</a>
      <button type="button" class="btn secondary" id="preview"><svg aria-hidden="true"><use href="#gallery"/></svg>View gameplay</button>
     </div>
-    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.10">v.33</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
+    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.1.0">v.1</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
+    <a class="transfer-link" href="#transfer">Played v.33? Bring your profile over<svg aria-hidden="true"><use href="#arrow"/></svg></a>
    </div>
    <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Game previews">
     <div class="fan">
@@ -80,12 +81,12 @@
    <p class="finder">Discover the seven games on page 2, or <button type="button" class="browse-all" aria-haspopup="dialog" aria-controls="games">browse all 15 games</button>.</p>
    <article class="spotlight">
     <div>
-     <span>New in v.33 &nbsp; · &nbsp; 4–10 players</span>
+     <span>Card game &nbsp; · &nbsp; 4–10 players</span>
      <h3>Dagesh <bdi lang="ar" dir="rtl">داقش</bdi></h3>
      <p>Four cards, one bid. Become the Sheikh and offer your rivals a share of the pot. If someone calls Dagesh, the strongest hand takes it.</p>
      <button class="browse-all-game" type="button" aria-haspopup="dialog" aria-controls="viewer"><svg aria-hidden="true"><use href="#gallery"/></svg>View Dagesh</button>
     </div>
-    <img width="1440" height="810" src="assets/dagesh.webp?v=1.0.10" loading="lazy" alt="A four-card hand and a pot of play chips at the Dagesh table">
+    <img width="1440" height="810" src="assets/dagesh.webp?v=1.1.0" loading="lazy" alt="A four-card hand and a pot of play chips at the Dagesh table">
    </article>
    <div class="tables">
     <article>
@@ -261,7 +262,7 @@
      <p hidden>Start with two private cards. Bet, bluff or fold as the dealer reveals the flop, turn and river.</p>
     </div>
    </div>
-   <button class="screenshot" type="button" aria-label="Enlarge gameplay screenshot"><img src="assets/free.webp?v=1.0.10" alt="Four friends playing Free play at a blue table" width="1440" height="810" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+   <button class="screenshot" type="button" aria-label="Enlarge gameplay screenshot"><img src="assets/free.webp?v=1.1.0" alt="Four friends playing Free play at a blue table" width="1440" height="810" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
  </section>
  <section id="patch-notes" class="log">
    <div class="rosette" aria-hidden="true">
@@ -283,18 +284,17 @@
     <div>
      <div class="label">Patch notes</div>
      <h2>What’s new</h2>
-     <p class="stamp"><span data-release>v.33</span> <time datetime="2026-12-19">December 19, 2026</time></p>
+     <p class="stamp"><span data-release>v.1</span> <time datetime="2026-12-19">December 19, 2026</time></p>
      <a href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases" class="history">All releases on GitHub</a>
     </div>
     <ul id="notes">
-     <li>Dagesh (داقش) joins page 2. Play with 4–10 players or bots using your favorite standard deck.</li>
-     <li>Start with 10,000 play chips. Pay 100 per deal, then bid once or fold. The highest bidder becomes the Sheikh.</li>
-     <li>The Sheikh can make three offers per bidder. Accept, counter or call Dagesh. Promised shares pay only if the Sheikh wins.</li>
-     <li>Most chips after ten deals wins. A tied hand refunds the deal. Chips have no cash value.</li>
-     <li>In Golden, drag a match to the pile even out of turn. A wrong stick briefly shows the card to everyone before it returns. The penalty card stays hidden.</li>
-     <li>Golden discards used powers automatically. The black king keeps both moves. Choose Finish early to stop after one.</li>
-     <li>Browse all 15 games on the website. Swipe, use the arrows or pick a name to preview a table.</li>
-     <li>A cleaner launcher puts CARDS first. Menu text and tutorial previews stay sharp on hover.</li>
+     <li>CARDS now opens in its own Windows window. Install the game and get updates through the CARDS launcher.</li>
+     <li>Returning from v.33? Choose Transfer old profile in the launcher. You can copy your username, friends and settings from your old browser on this PC.</li>
+     <li>Play all 15 games in the app. Paste a room code or invite link into Play → Join room. Your host keeps the table open.</li>
+     <li>The Lounge has new skyline lighting and engraved details. Cards lift, flip and settle more smoothly.</li>
+     <li>Free Table redraws less of the table when friends move cards. This helps keep your own drags smooth.</li>
+     <li>The menu card, logo and buttons lift and tilt together as you hover. Opening deals play one soft cue.</li>
+     <li class="development">In development at SHA3STUDIOS, our private first-person prototype now runs on Unreal Engine 5.9. It is separate from this download.</li>
     </ul>
    </div>
  </section>
@@ -302,6 +302,17 @@
   <div><div class="label">FAQ</div><h2>Before you play</h2></div>
   <div class="answers">
    <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack, Dagesh and Texas Hold’em have no cash value.</p></details>
+   <details id="install"><summary>How do I install CARDS for Windows?</summary><p>Download <strong>CardsLauncher.exe</strong> on a 64-bit Windows PC. Open it, choose <strong>Install game</strong>, pick a folder and select <strong>Install</strong>. The launcher includes all 15 games. Choose <strong>Launch</strong> to open CARDS in its own window.</p><p>The app uses the Microsoft Edge WebView2 Runtime to display the game. You don’t need an open browser to play.</p></details>
+   <details id="updates"><summary>How do I update from an earlier version?</summary><p>Close the game and open your CARDS launcher. It checks for updates on startup. You can also choose <strong>Check for updates</strong>. Select <strong>Update</strong> to install the game and launcher together. Read the patch notes under <strong>What’s new</strong>.</p></details>
+   <details><summary id="transfer">Can I bring my v.33 profile over?</summary>
+    <p>Yes. This optional transfer copies your save on the same PC. Keep your old browser profile until you’ve checked the copy.</p>
+    <ol>
+     <li>Close the game. In the updated launcher, choose <strong>Transfer old profile</strong>.</li>
+     <li>Use the browser profile you played v.33 in. Open the local address shown in CARDS and enter the eight-digit code there.</li>
+     <li>Choose what to copy and select <strong>Send to CARDS</strong>. Back in the app, review your choices and select <strong>Import and play</strong>.</li>
+    </ol>
+    <p>To keep your username and friends, select the account option in both windows. The categories you import replace those saves in the app. Your original browser save stays unchanged.</p>
+   </details>
    <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Dagesh, Golden, Codenames, Hangman, Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
    <details><summary>How do I play Dagesh?</summary><p>Choose Dagesh on page 2 with four to ten players. Look at your four cards, then bid once or fold. The highest bidder becomes the Sheikh and can offer a share of the pot to other bidders. Call Dagesh to compare the remaining hands. The player with the most play chips after ten deals wins.</p></details>
    <details><summary>Can I stick twice in a row in Golden?</summary><p>Yes. Drag a matching card straight to the pile, even on someone else’s turn. Suppose you discard a seven. If you remember a seven in a friend’s row, stick it and give them one of your cards to fill the gap. You can keep matching sevens from other rows. Wait for someone else to stick or discard before you use your own row again.</p></details>
@@ -310,17 +321,15 @@
    <details><summary>Can I change my table without changing my friends’ tables?</summary><p>Yes. In Settings &gt; Table, set a finish for all games or choose one just for the game you’re playing. Pick Original to bring back that game’s own table. Only you see your choice.</p></details>
    <details><summary>How can I see the cards up close?</summary><p>In Monopoly Deal, hover to lift a card above the fan. For a straight row, go to Settings &gt; Table and turn off Fan hand in Monopoly Deal. In Golden, Phase 10 or Egyptian Skrew, open Table view to zoom in, tilt the table or make the cards bigger. Turn on Focus to hide extra controls. Your friends keep their own view.</p></details>
    <details><summary>Can we use our own words in Codenames or Draw &amp; Guess?</summary><p>Yes. Before starting the match, the host can open Game settings and choose Import .txt. Separate words with commas or put each one on a new line. Both games also include English and Arabic words.</p></details>
-   <details><summary>How do I install it?</summary><p>Open CardsLauncher.exe on a 64-bit Windows PC. Choose Install game, pick a folder and click Install. When it finishes, choose Launch. The Tutorial walks you through the controls.</p></details>
    <details><summary>How do I get my friends into the same room?</summary><p>Choose Play, then Create room. Name your room, pick a game and select Online. Choose Back to table while the invite connects. For a private table, choose Private and share the invite when it’s ready. They can paste the link or code into Join room. Keep the host’s game open while you play.</p></details>
-   <details><summary>Does everyone need the launcher?</summary><p>For online play, have everyone update Cards through the Windows launcher before joining. If you’re all on the same network, you can also host a LAN room and share its full LAN link.</p></details>
-   <details><summary>How do I get updates?</summary><p>The launcher checks when you open it. Choose Update to install the latest game and launcher together. You can read the changes under What’s new.</p></details>
+   <details><summary>Does everyone need the launcher?</summary><p>Yes. Have everyone install or update CARDS through the Windows launcher, then open <strong>Join room</strong> in the app and paste the invite. If you’re on the same network, you can host a LAN room and share its full LAN link.</p></details>
   </div>
  </section>
 </main>
 <footer><div class="wrap foot">
  <a class="brand" href="#overview" aria-label="SHA3STUDIOS home"><svg aria-hidden="true"><use href="#studio"/></svg><img src="assets/sha3studios.svg?v=1.0.9-blue" alt="SHA3STUDIOS" width="160" height="20"></a>
  <span>© 2026 SHA3STUDIOS</span>
- <a class="foot-dl" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+ <a class="foot-dl" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download Windows launcher</a>
 </div></footer>
 <dialog id="games" aria-labelledby="choose-title">
   <div class="picker-head"><h2 id="choose-title">Choose a game</h2>

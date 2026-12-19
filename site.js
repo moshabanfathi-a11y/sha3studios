@@ -78,6 +78,16 @@ function currentSection(){
 addEventListener('scroll',currentSection,{passive:true});
 addEventListener('resize',currentSection);
 currentSection();
+// Let returning players reach the move instructions from the hero or a
+// shared link. Also handle a second click after the FAQ was collapsed.
+const transfer=$('#transfer').closest('details');
+function revealTransfer(){transfer.open=true}
+$('.transfer-link').addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey)revealTransfer();
+});
+function followTransferLink(){if(location.hash==='#transfer')revealTransfer()}
+addEventListener('hashchange',followTransferLink);
+followTransferLink();
 const sound=$('#sound');
 let enabled=false;
 if(!window.AudioContext||!window.CardSound)sound.style.display='none';
@@ -97,7 +107,8 @@ const hand=$('.hand'), fan=$('.fan'), hero=$('.hero-photo'), photo=$('#table-pho
 const modes=all('[data-mode]');
 const gameIndex=id=>games.findIndex(button=>button.dataset.game===id);
 const nameOf=button=>button.firstElementChild.textContent;
-const srcOf=button=>'assets/'+button.dataset.game+'.webp?v=1.0.10';
+const releaseTag=$('[data-tag]').dataset.tag;
+const srcOf=button=>'assets/'+button.dataset.game+'.webp?v='+releaseTag.slice(1);
 let current=0, openAfterPick=false;
 function setImage(img,button){
   const src=srcOf(button);
@@ -218,7 +229,7 @@ async function refreshRelease(){
     const release=await res.json(),asset=release.assets?.find(a=>a.name==='CardsLauncher.exe');
     if(release.draft||release.prerelease||!asset||!Number.isSafeInteger(asset.size)||asset.size<1||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))return;
     // Cached GitHub responses can lag behind the site when a new launcher ships.
-    const bundled=$('[data-tag]').dataset.tag;
+    const bundled=releaseTag;
     if(release.tag_name.localeCompare(bundled,'en',{numeric:true})<0)return;
     const date=new Date(release.published_at);
     if(!Number.isFinite(+date)||date<new Date('2026-12-17T00:00Z'))return;
@@ -227,6 +238,7 @@ async function refreshRelease(){
     const lineItems=notes.map(note=>{
       const li=document.createElement('li');
       li.textContent=note;
+      if(/^In development\b/i.test(note))li.className='development';
       return li;
     });
     if(lineItems.length)$('#notes').replaceChildren(...lineItems);
