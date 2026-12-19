@@ -1,85 +1,49 @@
 'use strict';
-// One felt design for the website and the native launcher. Draw it once at
-// twice display resolution so the moving cards stay separate from the foil.
-function cardsTable(canvas,launcher=false){
-  const w=880,h=520,tau=Math.PI*2;
-  canvas.width=w*2;canvas.height=h*2;
-  const g=canvas.getContext('2d');
-  g.scale(2,2);
+// Porcelain. The launcher prints in blue on ivory, the site in ivory on blue.
+function cardsTable(cv,app=false){
+  const w=880,h=520,pi=Math.PI,tau=pi*2;
+  const x=app?635:637,y=app?224:261,s=app?1:1.19;
+  cv.width=w*2;cv.height=h*2;
+  const g=cv.getContext('2d');g.scale(2,2);
   const fill=paint=>{g.fillStyle=paint;g.fillRect(0,0,w,h)};
-  const cx=638,cy=launcher?228:266,r=launcher?159:187;
-  const light=g.createRadialGradient(cx,cy-58,0,cx,cy,642);
-  for(const [stop,tone] of [[0,'#258368'],[.39,'#0b5548'],[.75,'#08342e'],[1,'#041d1d']])light.addColorStop(stop,tone);
-  fill(light);
-  const suits=[
-    'M0-10 C-3-5-10-2-9 3 Q-8 9-1 5 L-4 10 H4 L1 5 Q8 9 9 3 C10-2 3-5 0-10Z',
-    'M0 10 C-2 6-10 1-10-4 C-10-10-3-12 0-6 C3-12 10-10 10-4 C10 1 2 6 0 10Z',
-    'M-3-2 A5 5 0 1 1 3-2 A5 5 0 1 1 1 5 L4 10 H-4 L-1 5 A5 5 0 1 1-3-2Z',
-    'M0-10 L7 0 0 10-7 0Z'
-  ].map(d=>new Path2D(d));
-  const suit=(n,x,y,k,color)=>{
-    g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=color;g.fill(suits[n]);g.restore();
+  const grad=(p,A)=>{for(const [k,c] of A)p.addColorStop(k,c);return p};
+  const radial=(x,y,r,...cols)=>grad(g.createRadialGradient(x,y,0,x,y,r),cols);
+  const line=(pts,ink,width=.6,close=false,paint=false)=>{
+    g.beginPath();for(const [a,b] of pts)g.lineTo(a,b);if(close)g.closePath();
+    if(paint){g.fillStyle=paint;g.fill()}if(ink){g.strokeStyle=ink;g.lineWidth=width;g.stroke()}
   };
-  const stroke=(color,width)=>{g.strokeStyle=color;g.lineWidth=width;g.stroke()};
-  // Woven diamond repeat with a small suit at the center of every cell.
-  g.beginPath();
-  for(let i=-h;i<w+h;i+=64){
-    g.moveTo(i,0);g.lineTo(i+h,h);g.moveTo(i,0);g.lineTo(i-h,h);
+  const disc=(cx,cy,r,ink,width)=>{g.beginPath();g.arc(cx,cy,r,0,tau);g.strokeStyle=ink;g.lineWidth=width;g.stroke()};
+  const around=(n,fn,phase=0)=>{for(let i=0;i<n;i++){g.save();g.rotate(i*tau/n+phase);fn(i);g.restore()}};
+  const diamond=(x,y,r,c,st)=>line([[x,y-r],[x+r*.72,y],[x,y+r],[x-r*.72,y]],st,.6,true,c);
+  const suit=['M0 -9Q-2 -7 -6 -3C-12 3 -6 9 -1 5L-3 9H3L1 5C6 9 12 3 6 -3Q2 -7 0 -9Z','M0 9C-3 5 -9 1 -9 -4C-9 -9 -3 -11 0 -5C3 -11 9 -9 9 -4C9 1 3 5 0 9Z','M-3 -2A4.6 4.6 0 1 1 3 -2A4.6 4.6 0 1 1 1 5L4 9H-4L-1 5A4.6 4.6 0 1 1 -3 -2Z','M0 -10L7 0L0 10L-7 0Z'].map(d=>new Path2D(d));
+  const stamp=(i,x,y,r,c)=>{g.save();g.translate(x,y);g.scale(r,r);g.fillStyle=c;g.fill(suit[i%4]);g.restore()};
+  let seed=8813;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const base=app?'#eff2fa':'#102e69';
+  if(app)fill(radial(x,y-24,540,[0,'#9aafe4'],[.38,'#d7e2fc'],[.75,'#fbfaff'],[1,'#f2f3f8']));
+  else fill(radial(x,y-24,735,[0,'#537fce'],[.29,'#2955ab'],[.58,'#183f90'],[1,'#0c275d']));
+  const engrave=(cx,cy,size,op)=>{
+    g.save();g.translate(cx,cy);g.scale(size,size);g.globalAlpha=op;
+    around(24,i=>{
+      for(let j=0;j<5;j++){
+        const r=106+j*5;
+        g.beginPath();g.moveTo(0,-192);g.bezierCurveTo(-52,-148,-22,-r,0,-83);g.bezierCurveTo(22,-r,52,-148,0,-192);
+        g.strokeStyle=app?'#1b4d9c':'#f5f3ff';g.lineWidth=j===0?1.3:.55;g.stroke()
+      }
+      stamp(i,0,-203,.8,app?'#123a90':'#fffaf0');
+    });
+    for(const r of [181,186,190,217,220,229])disc(0,0,r,app?'#17347c':'#e7efff',r===220?1.6:.6);
+    around(100,i=>{diamond(0,-224,i%5?2.3:3.5,app?(i%5?'#294e9a':'#db233d'):(i%5?'#dbe9ff':'#fffaf0'))});
+    g.restore()
+  };
+  engrave(x,y,.93*s,app ? .54 : .34);engrave(-20,h+48,.84,.12);engrave(909,-38,.76,.16);
+  fill(grad(g.createLinearGradient(0,0,470,0),[[0,base+'68'],[.62,base+'4a'],[1,base+'00']]));
+  fill(grad(g.createLinearGradient(0,0,0,app?421:h),[[0,base+'b0'],[.24,base+'00'],[.72,base+'00'],[1,base+'ec']]));
+  const tile=document.createElement('canvas');tile.width=tile.height=128;const t=tile.getContext('2d'),noise=t.createImageData(128,128);
+  for(let i=0;i<noise.data.length;i+=4){
+    noise.data[i]=noise.data[i+1]=noise.data[i+2]=rand()*255;noise.data[i+3]=app?9:18;
   }
-  stroke('#a1dec811',.5);
-  for(let row=0;row<18;row++)for(let col=0;col<15;col++){
-    const x=64*col+32*(1-row%2),y=32*row;
-    suit((row+col*2)%4,x,y,.53,'#8fd4b81a');
-    suit(3,x-32,y,.17,'#e5cb8645');
-  }
-  // Directional nap on the cloth. A small repeating tile keeps the artwork
-  // independent of browser dimensions and avoids a per-frame noise effect.
-  const tile=document.createElement('canvas');
-  tile.width=tile.height=160;
-  const t=tile.getContext('2d'),grain=t.createImageData(160,160);
-  let seed=31;
-  for(let i=0;i<grain.data.length;i+=4){
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    grain.data[i]=grain.data[i+1]=grain.data[i+2]=seed>>>24;grain.data[i+3]=28;
-  }
-  t.putImageData(grain,0,0);
-  g.save();g.scale(.5,.5);g.globalCompositeOperation='soft-light';
+  t.putImageData(noise,0,0);g.save();g.scale(.5,.5);g.globalCompositeOperation=app?'multiply':'soft-light';
   g.fillStyle=g.createPattern(tile,'repeat');g.fillRect(0,0,w*2,h*2);g.restore();
-  g.save();g.translate(cx,cy);
-  const brass=g.createLinearGradient(-r,-r,r,r);
-  for(const [pos,color] of [[0,'#a07238'],[.26,'#fbd693'],[.54,'#805533'],[.74,'#eec87d'],[1,'#996533']])brass.addColorStop(pos,color);
-  function ring(radius,width,alpha){
-    g.globalAlpha=alpha;g.beginPath();g.arc(0,0,radius,0,tau);stroke(brass,width);
-  }
-  for(const radius of [r+28,r+32,r+58,r+105])ring(radius,.6,.28);
-  ring(r+5,.75,.68);ring(r,1.7,.75);ring(r-19,.7,.75);ring(r-23,.55,.8);
-  // Fine interlocking lines like the border on the back of a playing card.
-  for(const phase of [0,Math.PI]){
-    g.beginPath();
-    for(let i=0;i<=2400;i++){
-      const a=i*tau/2400,d=r-9.5+7.6*Math.sin(40*a+phase);
-      g.lineTo(d*Math.cos(a),d*Math.sin(a));
-    }
-    stroke(brass,.65);
-  }
-  for(let i=0;i<80;i++){
-    g.save();g.rotate(i*tau/80);
-    const major=i%10===0;
-    g.beginPath();g.moveTo(0,-r-8);g.lineTo(0,-r-(major?38:i%5?12:20));stroke(brass,major?1.15:.7);
-    if(major){
-      suit(3,0,-r-30,1.12,'#052e28');
-      suit(3,0,-r-30,.89,brass);
-      suit(3,0,-r-30,.58,'#0c453c');
-      suit(3,0,-r-30,.31,'#fbd79b');
-    }else if(i%2===0)suit(3,0,-r+9.5,.29,'#eec988');
-    g.restore();
-  }
-  g.restore();
-  const shade=g.createLinearGradient(0,0,510,0);
-  shade.addColorStop(0,'#001a1975');shade.addColorStop(.5,'#031b1b55');shade.addColorStop(1,'#031c1a00');fill(shade);
-  const edge=g.createLinearGradient(0,0,0,launcher?430:h);
-  edge.addColorStop(0,'#031815bd');edge.addColorStop(.24,'#001d1900');
-  edge.addColorStop(.71,'#001c1800');edge.addColorStop(1,'#061b19ed');fill(edge);
 }
 if(typeof module==='object'&&module.exports)module.exports=cardsTable;
 else {
@@ -164,7 +128,7 @@ function show(n){
     tabs[i].setAttribute('aria-pressed',String(n===i));
   });
   for(const img of [$('.screenshot img'),$('#large')]){
-    img.src='assets/'+shots[n][0]+'.webp?v=1.0.8';
+    img.src='assets/'+shots[n][0]+'.webp?v=1.0.9';
     img.alt=shots[n][1];
   }
   if(enabled)CardSound.card();
