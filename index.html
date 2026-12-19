@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cards | SHA3STUDIOS</title>
-<meta name="description" content="Play 14 games for free on Windows. Play Golden with friends or bots, give clues in Codenames or deal your own game at the Free Table.">
+<meta name="description" content="Browse 15 games for Windows. Bid in Dagesh, play Golden with friends or bots, or deal your own game at the Free Table.">
 <meta name="theme-color" content="#123577">
 <meta property="og:title" content="Cards by SHA3STUDIOS">
-<meta property="og:description" content="Play CARDS Friends Edition for free on Windows. Try Golden, a memory game for 2–4 players, or choose from 13 other games across nine animated themes.">
+<meta property="og:description" content="Play CARDS for free on Windows. Explore the games, choose a table and invite your friends.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css?v=1.0.9-blue">
+<link rel="stylesheet" href="style.css?v=1.0.10">
 <script defer src="assets/sound.js"></script>
-<script defer src="site.js?v=1.0.9-blue"></script>
+<script defer src="site.js?v=1.0.10"></script>
 </head>
 <body data-screen="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
  <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 3.8 10 2.6V11H1zm10.5-1.4L23 1v10H11.5zM1 12.5h9V21L1 19.7zm10.5 0H23V23l-11.5-1.7z"/></symbol>
  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
  <symbol id="studio" viewBox="0 0 40 40"><path stroke="none" fill="currentColor" d="M20 1 37 20 20 39 3 20zm0 6L8.5 20 20 33l11.5-13z" fill-rule="evenodd"/><path stroke="none" fill="currentColor" d="m20 11 7.5 9-7.5 9-7.5-9z"/></symbol>
@@ -41,26 +43,32 @@
   <canvas class="sky" width="1760" height="1040" aria-hidden="true"></canvas>
   <div class="wrap hero">
    <div class="intro">
-    <div class="edition"><svg aria-hidden="true"><use href="#shuffle"/></svg>Friends Edition</div>
     <h1><img alt="Cards" src="assets/cards.svg?v=1.0.9-blue#porcelain" width="782" height="197"></h1>
-    <p>Bring your friends to the table. Pick from 14 games, play against bots or deal a game of your own.</p>
+    <p>Bring your friends to the table. Pick from 15 games, play against bots or deal a game of your own.</p>
     <div class="buttons">
      <a class="btn primary" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
      <button type="button" class="btn secondary" id="preview"><svg aria-hidden="true"><use href="#gallery"/></svg>View gameplay</button>
     </div>
-    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.9">v.32</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
+    <div class="meta"><a href="#patch-notes" data-release data-tag="v1.0.10">v.33</a><span>Windows 64-bit</span><span id="size">Free download</span></div>
    </div>
-   <div class="showcase">
-    <div class="fan" aria-hidden="true">
-      <div class="hand">
+   <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Game previews">
+    <div class="fan">
+      <div class="hand" aria-hidden="true">
        <div class="card left"><img src="assets/classic-KH.svg" alt="" width="200" height="280" draggable="false"></div>
        <div class="card right"><img src="assets/classic-back.svg" alt="" width="200" height="280" draggable="false"></div>
        <div class="card center"><img src="assets/classic-AS.svg" alt="" width="200" height="280" draggable="false"></div>
       </div>
+     <button type="button" class="hero-photo" aria-label="View Free play gameplay" aria-haspopup="dialog">
+      <span class="print"><img id="table-photo" alt="" width="1440" height="810" draggable="false"><span class="zoom"><svg aria-hidden="true"><use href="#expand"/></svg></span></span>
+     </button>
     </div>
-    <div class="decks">
-     <button id="change" type="button" title="Show next deck" aria-label="Show next deck"><svg aria-hidden="true"><use href="#shuffle"/></svg><span aria-live="polite">Classic</span></button>
-     <div id="dots" role="group" aria-label="Preview a deck"><button aria-label="Classic" aria-pressed="true"></button><button aria-label="Deco" aria-pressed="false"></button></div>
+    <div class="decks" role="group" aria-label="Browse games">
+     <button type="button" data-step="-1" aria-label="Previous game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button id="change" type="button" aria-haspopup="dialog" aria-controls="games" title="Choose a game">
+       <svg aria-hidden="true"><use href="#shuffle"/></svg><span aria-live="polite" aria-atomic="true">Free play</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg>
+     </button>
+     <span class="position" aria-hidden="true">1 / 15</span>
+     <button type="button" data-step="1" aria-label="Next game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
    </div>
   </div>
@@ -69,7 +77,16 @@
  <section class="wrap new-games" id="gameplay" aria-labelledby="new-title">
    <div class="label">Featured games</div>
    <h2 id="new-title">Pick your next table</h2>
-   <p class="finder">Find all six on page 2 of the game menu.</p>
+   <p class="finder">Discover the seven games on page 2, or <button type="button" class="browse-all" aria-haspopup="dialog" aria-controls="games">browse all 15 games</button>.</p>
+   <article class="spotlight">
+    <div>
+     <span>New in v.33 &nbsp; · &nbsp; 4–10 players</span>
+     <h3>Dagesh <bdi lang="ar" dir="rtl">داقش</bdi></h3>
+     <p>Four cards, one bid. Become the Sheikh and offer your rivals a share of the pot. If someone calls Dagesh, the strongest hand takes it.</p>
+     <button class="browse-all-game" type="button" aria-haspopup="dialog" aria-controls="viewer"><svg aria-hidden="true"><use href="#gallery"/></svg>View Dagesh</button>
+    </div>
+    <img width="1440" height="810" src="assets/dagesh.webp?v=1.0.10" loading="lazy" alt="A four-card hand and a pot of play chips at the Dagesh table">
+   </article>
    <div class="tables">
     <article>
      <svg class="scene golden" aria-hidden="true" viewBox="0 0 360 174">
@@ -236,15 +253,15 @@
     <div class="label">At the table</div>
     <h2>Your table, your rules.</h2>
     <div class="modes" role="group" aria-label="Game modes">
-     <button data-mode="0" aria-pressed="true"><span class="suit" aria-hidden="true">♠</span>Free play</button>
+     <button data-mode="free" aria-pressed="true"><span class="suit" aria-hidden="true">♠</span>Free play</button>
      <p>Deal from one deck or several. A card you play at the top right lands at the bottom left for the friend across from you. Both of you can read it upright.</p>
-     <button data-mode="1" aria-pressed="false"><span class="suit red" aria-hidden="true">♥</span>Blackjack</button>
+     <button data-mode="blackjack" aria-pressed="false"><span class="suit red" aria-hidden="true">♥</span>Blackjack</button>
      <p hidden>Place a bet with play chips and take on the dealer. Hit, stand or double down as you get as close to 21 as you dare.</p>
-     <button data-mode="2" aria-pressed="false"><span class="suit" aria-hidden="true">♣</span>Texas Hold’em</button>
+     <button data-mode="holdem" aria-pressed="false"><span class="suit" aria-hidden="true">♣</span>Texas Hold’em</button>
      <p hidden>Start with two private cards. Bet, bluff or fold as the dealer reveals the flop, turn and river.</p>
     </div>
    </div>
-   <button class="screenshot" type="button" aria-label="Enlarge gameplay screenshot"><img src="assets/free.webp?v=1.0.9" alt="Four friends playing Free play at a blue table" width="1440" height="810" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+   <button class="screenshot" type="button" aria-label="Enlarge gameplay screenshot"><img src="assets/free.webp?v=1.0.10" alt="Four friends playing Free play at a blue table" width="1440" height="810" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
  </section>
  <section id="patch-notes" class="log">
    <div class="rosette" aria-hidden="true">
@@ -266,27 +283,28 @@
     <div>
      <div class="label">Patch notes</div>
      <h2>What’s new</h2>
-     <p class="stamp"><span data-release>v.32</span> <time datetime="2026-12-19">December 19, 2026</time></p>
+     <p class="stamp"><span data-release>v.33</span> <time datetime="2026-12-19">December 19, 2026</time></p>
      <a href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases" class="history">All releases on GitHub</a>
     </div>
     <ul id="notes">
-     <li>The Porcelain launcher pairs blue engraving with ivory paper. The website flips those colors.</li>
-     <li>What’s new opens at the top with a slimmer scrollbar. Use the wheel, Page Up or Page Down to read more.</li>
-     <li>In Settings &gt; Table, choose Walnut, Smoked oak, Ebony, Velvet, Slate or Midnight. Choose Original whenever you want to restore the table that came with that game.</li>
-     <li>Set a finish for all 14 games or pick one for each game. Your friends keep their own choices.</li>
-     <li>In Monopoly Deal, preview both properties and who gets each one before you confirm a Forced Deal.</li>
-     <li>Sly Deal shows the property at risk. Deal Breaker shows the full set, including houses and hotels.</li>
-     <li>Everyone can see the result, even when a bot responds instantly or Just Say No blocks a steal.</li>
-     <li>Menu flips are smoother. Free Table now moves just the cards you drag, and Draw &amp; Guess keeps your toolbar in place while you sketch.</li>
+     <li>Dagesh (داقش) joins page 2. Play with 4–10 players or bots using your favorite standard deck.</li>
+     <li>Start with 10,000 play chips. Pay 100 per deal, then bid once or fold. The highest bidder becomes the Sheikh.</li>
+     <li>The Sheikh can make three offers per bidder. Accept, counter or call Dagesh. Promised shares pay only if the Sheikh wins.</li>
+     <li>Most chips after ten deals wins. A tied hand refunds the deal. Chips have no cash value.</li>
+     <li>In Golden, drag a match to the pile even out of turn. A wrong stick briefly shows the card to everyone before it returns. The penalty card stays hidden.</li>
+     <li>Golden discards used powers automatically. The black king keeps both moves. Choose Finish early to stop after one.</li>
+     <li>Browse all 15 games on the website. Swipe, use the arrows or pick a name to preview a table.</li>
+     <li>A cleaner launcher puts CARDS first. Menu text and tutorial previews stay sharp on hover.</li>
     </ul>
    </div>
  </section>
  <section id="faq" class="wrap block split">
   <div><div class="label">FAQ</div><h2>Before you play</h2></div>
   <div class="answers">
-   <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack and Texas Hold’em have no cash value.</p></details>
-   <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Golden, Codenames, Hangman, Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
-   <details><summary>Can I stick twice in a row in Golden?</summary><p>Yes. Suppose you discard a seven. If you remember a seven in a friend’s row, stick it and give them one of your cards to fill the gap. You can keep matching sevens from other rows. Wait for someone else to stick or discard before you use your own row again.</p></details>
+   <details><summary>Is Cards free?</summary><p>Yes. Download the launcher and play for free. The chips in Blackjack, Dagesh and Texas Hold’em have no cash value.</p></details>
+   <details><summary>Where do I find page 2?</summary><p>Open Play, choose Create room and select Change next to the game. Use the right arrow to reach page 2. You can also play Dagesh, Golden, Codenames, Hangman, Phase 10 and Egyptian Skrew offline with bots. Draw &amp; Guess needs at least two people online or on a local network.</p></details>
+   <details><summary>How do I play Dagesh?</summary><p>Choose Dagesh on page 2 with four to ten players. Look at your four cards, then bid once or fold. The highest bidder becomes the Sheikh and can offer a share of the pot to other bidders. Call Dagesh to compare the remaining hands. The player with the most play chips after ten deals wins.</p></details>
+   <details><summary>Can I stick twice in a row in Golden?</summary><p>Yes. Drag a matching card straight to the pile, even on someone else’s turn. Suppose you discard a seven. If you remember a seven in a friend’s row, stick it and give them one of your cards to fill the gap. You can keep matching sevens from other rows. Wait for someone else to stick or discard before you use your own row again.</p></details>
    <details><summary>How many people do we need for Codenames?</summary><p>With four to 16 players, split into red and blue teams. With two or three players, work together. Three players can also play with one guesser helping both teams. To practice alone, choose Play offline and add a bot.</p></details>
    <details><summary>Can I play Hangman by myself?</summary><p>Yes. Choose Play offline, select Hangman on page 2 and set the bot count to zero. Pick English or Arabic in Game settings.</p></details>
    <details><summary>Can I change my table without changing my friends’ tables?</summary><p>Yes. In Settings &gt; Table, set a finish for all games or choose one just for the game you’re playing. Pick Original to bring back that game’s own table. Only you see your choice.</p></details>
@@ -304,9 +322,36 @@
  <span>© 2026 SHA3STUDIOS</span>
  <a class="foot-dl" href="https://github.com/moshabanfathi-a11y/Cards-Releases/releases/latest/download/CardsLauncher.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
 </div></footer>
+<dialog id="games" aria-labelledby="choose-title">
+  <div class="picker-head"><h2 id="choose-title">Choose a game</h2>
+   <button type="button" id="cancel-picker" aria-label="Close game list"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div class="game-grid" role="group" aria-label="Games and player counts">
+    <button type="button" data-game="free" data-alt="Four friends playing with a standard deck on blue felt" aria-pressed="true"><span>Free play</span><small>1–16<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="prism" data-alt="Seven cards fanned below a green nine" aria-pressed="false"><span>UNO</span><small>2–10<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="harbor" data-alt="Four tokens on the board with the Bow Street title deed open" aria-pressed="false"><span>Monopoly</span><small>2–6<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="deal" data-alt="A completed yellow property set and six cards in hand on walnut" aria-pressed="false"><span>Monopoly Deal</span><small>2–5<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="chess" data-alt="A black bishop checks the white king on move six" aria-pressed="false"><span>Chess</span><small>2<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="marble" data-alt="Four players moving marbles into their safety lanes" aria-pressed="false"><span>Jackaroo</span><small>4<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="blackjack" data-alt="Four hands against the dealer at a green table" aria-pressed="false"><span>Blackjack</span><small>1–16<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="holdem" data-alt="Five community cards and four players at a burgundy table" aria-pressed="false"><span>Texas Hold’em</span><small>1–16<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="phase" data-alt="Two sets of sevens and tens ready to lay down" aria-pressed="false"><span>Phase 10</span><small>2–6<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="skrew" data-alt="A private peek at one card from each player" aria-pressed="false"><span>Egyptian Skrew</span><small>2–6<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="draw" data-alt="The artist sketches a rocket and planets while the others guess" aria-pressed="false"><span>Draw &amp; Guess</span><small>2–20<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="hangman" data-alt="A partly solved word and the letters already guessed" aria-pressed="false"><span>Hangman</span><small>1–8<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="signals" data-alt="Red and blue teams guessing words from a clue" aria-pressed="false"><span>Codenames</span><small>2–16<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="golden" data-alt="The king of spades reveals two cards on green felt" aria-pressed="false"><span>Golden</span><small>2–4<span class="sr-only"> players</span></small></button>
+    <button type="button" data-game="dagesh" data-alt="Four private cards and play chips at a bidding table" aria-pressed="false"><span>Dagesh</span><small>4–10<span class="sr-only"> players</span></small></button>
+  </div>
+</dialog>
 <dialog id="viewer" aria-label="Gameplay screenshots">
-  <div class="viewer-head"><div role="group" aria-label="Choose a screenshot"><button data-shot="0" aria-pressed="true">Free play</button><button data-shot="1" aria-pressed="false">Blackjack</button><button data-shot="2" aria-pressed="false">Texas Hold’em</button></div>
-  <button id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div class="viewer-head">
+   <button type="button" data-step="-1" aria-label="Previous game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button type="button" class="viewer-title" aria-haspopup="dialog" aria-controls="games" title="Choose a game"><span aria-live="polite">Free play</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <span class="position" aria-hidden="true">1 / 15</span>
+   <button type="button" data-step="1" aria-label="Next game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button id="close" type="button" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
   <img id="large" width="1440" height="810" alt="">
 </dialog>
 </body>

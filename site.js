@@ -90,75 +90,122 @@ sound.onclick=()=>{
   sound.title=enabled?'Mute soundtrack':'Play the Cards soundtrack';
 };
 cardsTable($('.sky'));
-const decks=[['Classic','classic-KH','classic-back','classic-AS'],['Deco','deco-JS','deco-back','deco-AD']];
-const hand=$('.hand'), cards=all('.card img'), change=$('#change'), dots=all('#dots button');
-let deck=0;
-function deal(next){
-  if (next===deck)return;
-  deck=next;
-  cards.forEach((img,i)=>{
-    img.src='assets/'+decks[next][i+1]+'.svg';
-    if(!motion.matches && img.animate)img.animate([{opacity:.3,transform:'translateY(10%) scale(.94)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.25,.85,.35,1)'});
-  });
-  dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(next===i)));
-  change.querySelector('span').textContent=decks[next][0];
+// The name picker, hero and enlarged viewer use the same order as Create room.
+// Use the printed fan on first visit. Load full-resolution tables only on demand.
+const games=all('[data-game]'), picker=$('#games'), viewer=$('#viewer');
+const hand=$('.hand'), fan=$('.fan'), hero=$('.hero-photo'), photo=$('#table-photo'), large=$('#large');
+const modes=all('[data-mode]');
+const gameIndex=id=>games.findIndex(button=>button.dataset.game===id);
+const nameOf=button=>button.firstElementChild.textContent;
+const srcOf=button=>'assets/'+button.dataset.game+'.webp?v=1.0.10';
+let current=0, openAfterPick=false;
+function setImage(img,button){
+  const src=srcOf(button);
+  if(img.getAttribute('src')===src)return;
+  img.alt=nameOf(button)+' · '+button.dataset.alt;
+  img.src=src;
+}
+function selectGame(next){
+  current=(next+games.length)%games.length;
+  const button=games[current],title=nameOf(button);
+  games.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  for(const name of all('#change span,.viewer-title span'))name.textContent=title;
+  for(const pos of all('.position'))pos.textContent=(current+1)+' / '+games.length;
+  hero.setAttribute('aria-label','View '+title+' gameplay');
+  $('#preview').setAttribute('aria-label','View gameplay for '+title);
+  setImage(photo,button);
+  if(viewer.open)setImage(large,button);
   if(enabled)CardSound.card('shuffle');
 }
-dots.forEach((b,i)=>b.onclick=()=>deal(i));
-change.onclick=()=>deal((deck+1)%decks.length);
-$('.fan').onpointermove=e=>{
-  if(e.pointerType!=='mouse'||motion.matches)return;
-  let box=e.currentTarget.getBoundingClientRect();
+photo.onload=()=>{
+  fan.classList.add('previewing');
+  if(!motion.matches && photo.animate){
+    photo.getAnimations().forEach(a=>a.cancel());
+    photo.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+      {duration:210,easing:'ease-out'});
+  }
+};
+photo.onerror=()=>fan.classList.remove('previewing');
+function enlarge(){
+  setImage(large,games[current]);
+  if(!viewer.open)viewer.showModal();
+}
+function choose(enlargeChoice=false){
+  openAfterPick=enlargeChoice;
+  picker.showModal();
+  games[current].focus({preventScroll:true});
+  games[current].scrollIntoView({block:'nearest',behavior:'instant'});
+}
+games.forEach((button,i)=>button.onclick=()=>{
+  picker.close();
+  selectGame(i);
+  if(openAfterPick)enlarge();
+});
+$('#change').onclick=$('.viewer-title').onclick=()=>choose();
+$('.browse-all').onclick=()=>choose(true);
+$('.browse-all-game').onclick=()=>{ selectGame(gameIndex('dagesh')); enlarge(); };
+$('#cancel-picker').onclick=()=>picker.close();
+$('#preview').onclick=hero.onclick=enlarge;
+$('#close').onclick=()=>viewer.close();
+all('[data-step]').forEach(button=>button.onclick=()=>selectGame(current+Number(button.dataset.step)));
+for(const dialog of [viewer,picker])dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+});
+for(const area of [$('.showcase'),viewer]){
+  area.addEventListener('keydown',e=>{
+    if(picker.open)return;
+    const indices={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:games.length-1};
+    if(!Object.hasOwn(indices,e.key)||e.altKey||e.metaKey||e.ctrlKey)return;
+    e.preventDefault();
+    selectGame(indices[e.key]);
+  });
+  let point;
+  area.addEventListener('touchstart',e=>{
+    point=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  area.addEventListener('touchend',e=>{
+    if(!point)return;
+    const end=e.changedTouches[0],dx=point.clientX-end.clientX,dy=point.clientY-end.clientY;
+    point=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){
+      if(e.cancelable)e.preventDefault();
+      selectGame(current+Math.sign(dx));
+    }
+  },{passive:false});
+  area.addEventListener('touchcancel',()=>{point=null});
+}
+picker.addEventListener('keydown',e=>{
+  const i=games.indexOf(e.target);
+  if(i<0)return;
+  const columns=getComputedStyle($('.game-grid')).gridTemplateColumns.split(' ').length;
+  const indices={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-columns,ArrowDown:i+columns,Home:0,End:games.length-1};
+  if(!Object.hasOwn(indices,e.key))return;
+  e.preventDefault();
+  games[Math.max(0,Math.min(indices[e.key],games.length-1))].focus();
+});
+fan.onpointermove=e=>{
+  if(e.pointerType!=='mouse'||motion.matches||fan.classList.contains('previewing'))return;
+  const box=fan.getBoundingClientRect();
   hand.style.setProperty('--turn',((e.clientX-box.left)/box.width-.5)*9+'deg');
   hand.style.setProperty('--tilt',(.5-(e.clientY-box.top)/box.height)*9+'deg');
 };
-$('.fan').onpointerleave=()=>{hand.style.removeProperty('--turn');hand.style.removeProperty('--tilt')};
-const shots=[
-  ['free','Free play with four friends at a blue table'],
-  ['blackjack','Four hands playing Blackjack against the automatic dealer at a green table'],
-  ['holdem','A Texas Hold’em hand with five community cards and four players at a burgundy table']
-];
-let current=0;
-const viewer=$('#viewer'),modes=all('[data-mode]'),tabs=all('[data-shot]');
-function show(n){
-  current=n;
-  modes.forEach((btn,i)=>{
-    btn.setAttribute('aria-pressed',String(n===i));
-    btn.nextElementSibling.hidden=n!==i;
-    tabs[i].setAttribute('aria-pressed',String(n===i));
-  });
-  for(const img of [$('.screenshot img'),$('#large')]){
-    img.src='assets/'+shots[n][0]+'.webp?v=1.0.9';
-    img.alt=shots[n][1];
+fan.onpointerleave=()=>{hand.style.removeProperty('--turn');hand.style.removeProperty('--tilt')};
+// The three examples further down the page open the matching game in the full viewer.
+const sample=$('.screenshot img');
+modes.forEach(button=>button.onclick=()=>{
+  for(const b of modes){
+    b.setAttribute('aria-pressed',String(b===button));
+    b.nextElementSibling.hidden=b!==button;
   }
+  setImage(sample,games[gameIndex(button.dataset.mode)]);
   if(enabled)CardSound.card();
-}
-function enlarge(){
-  show(current);
-  viewer.showModal();
-}
-modes.forEach((el,i)=>el.onclick=()=>show(i));
-tabs.forEach((el,i)=>el.onclick=()=>show(i));
-$('.screenshot').onclick=$('#preview').onclick=enlarge;
-$('#close').onclick=()=>viewer.close();
-viewer.addEventListener('click',e=>{
-  if(e.target===viewer){
-    const r=viewer.getBoundingClientRect();
-    if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)viewer.close();
-  }
 });
-viewer.addEventListener('keydown',e=>{
-  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  e.preventDefault();
-  show((current+(e.key==='ArrowRight'?1:-1)+shots.length)%shots.length);
-  tabs[current].focus();
-});
-let startX;
-viewer.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
-viewer.addEventListener('touchend',e=>{
-  let d=startX-e.changedTouches[0].clientX;
-  if(Math.abs(d)>55)show((current+(d>0?1:-1)+shots.length)%shots.length);
-},{passive:true});
+$('.screenshot').onclick=()=>{
+  selectGame(gameIndex(modes.find(b=>b.getAttribute('aria-pressed')==='true').dataset.mode));
+  enlarge();
+};
 
 // Keep a working, direct release link and bundled notes even when the API is offline.
 async function refreshRelease(){
