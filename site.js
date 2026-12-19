@@ -1,111 +1,87 @@
 'use strict';
-// The site and the launcher use this same seeded drawing. Render it once
-// at double resolution, with the foreground cards on their own layer.
-function cityAtDusk(canvas){
-  const W=880,H=520;
-  canvas.width=2*W;canvas.height=2*H;
+// One felt design for the website and the native launcher. Draw it once at
+// twice display resolution so the moving cards stay separate from the foil.
+function cardsTable(canvas,launcher=false){
+  const w=880,h=520,tau=Math.PI*2;
+  canvas.width=w*2;canvas.height=h*2;
   const g=canvas.getContext('2d');
   g.scale(2,2);
-  let seed=2612;
-  const random=()=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296;
-  function gradient(x,y,u,v,...stops){
-    const fill=g.createLinearGradient(x,y,u,v);
-    for(let i=0;i<stops.length;i++)fill.addColorStop(i/(stops.length-1),stops[i]);
-    return fill;
+  const fill=paint=>{g.fillStyle=paint;g.fillRect(0,0,w,h)};
+  const cx=638,cy=launcher?228:266,r=launcher?159:187;
+  const light=g.createRadialGradient(cx,cy-58,0,cx,cy,642);
+  for(const [stop,tone] of [[0,'#258368'],[.39,'#0b5548'],[.75,'#08342e'],[1,'#041d1d']])light.addColorStop(stop,tone);
+  fill(light);
+  const suits=[
+    'M0-10 C-3-5-10-2-9 3 Q-8 9-1 5 L-4 10 H4 L1 5 Q8 9 9 3 C10-2 3-5 0-10Z',
+    'M0 10 C-2 6-10 1-10-4 C-10-10-3-12 0-6 C3-12 10-10 10-4 C10 1 2 6 0 10Z',
+    'M-3-2 A5 5 0 1 1 3-2 A5 5 0 1 1 1 5 L4 10 H-4 L-1 5 A5 5 0 1 1-3-2Z',
+    'M0-10 L7 0 0 10-7 0Z'
+  ].map(d=>new Path2D(d));
+  const suit=(n,x,y,k,color)=>{
+    g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=color;g.fill(suits[n]);g.restore();
+  };
+  const stroke=(color,width)=>{g.strokeStyle=color;g.lineWidth=width;g.stroke()};
+  // Woven diamond repeat with a small suit at the center of every cell.
+  g.beginPath();
+  for(let i=-h;i<w+h;i+=64){
+    g.moveTo(i,0);g.lineTo(i+h,h);g.moveTo(i,0);g.lineTo(i-h,h);
   }
-  function rect(x,y,w,h,fill){g.fillStyle=fill;g.fillRect(x,y,w,h)}
-  function glow(x,y,r,c){
-    const fill=g.createRadialGradient(x,y,0,x,y,r);
-    fill.addColorStop(0,c);fill.addColorStop(1,'transparent');
-    rect(x-r,y-r,2*r,2*r,fill);
+  stroke('#a1dec811',.5);
+  for(let row=0;row<18;row++)for(let col=0;col<15;col++){
+    const x=64*col+32*(1-row%2),y=32*row;
+    suit((row+col*2)%4,x,y,.53,'#8fd4b81a');
+    suit(3,x-32,y,.17,'#e5cb8645');
   }
-  function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()}
-  function line(x,y,u,v,c,size){
-    g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=size;g.stroke();
+  // Directional nap on the cloth. A small repeating tile keeps the artwork
+  // independent of browser dimensions and avoids a per-frame noise effect.
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=160;
+  const t=tile.getContext('2d'),grain=t.createImageData(160,160);
+  let seed=31;
+  for(let i=0;i<grain.data.length;i+=4){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    grain.data[i]=grain.data[i+1]=grain.data[i+2]=seed>>>24;grain.data[i+3]=28;
   }
-  rect(0,0,W,H,gradient(0,0,0,335,'#06152e','#153762','#435398','#9867a6','#f8a18a','#ffc08c'));
-  glow(705,155,245,'#8b87eb8c');
-  for(let i=0;i<375;i++){
-    const x=random()*W,y=random()*218,r=.15+random()**4*.75;
-    dot(x,y,r,'#e7edffbd');
-    if(r>.82){
-      line(x-2.4,y,x+2.4,y,'#f7fbffe5',.35);
-      line(x,y-3.7,x,y+3.7,'#f7fbffe5',.35);
-      glow(x,y,9,'#fff0b432');
+  t.putImageData(grain,0,0);
+  g.save();g.scale(.5,.5);g.globalCompositeOperation='soft-light';
+  g.fillStyle=g.createPattern(tile,'repeat');g.fillRect(0,0,w*2,h*2);g.restore();
+  g.save();g.translate(cx,cy);
+  const brass=g.createLinearGradient(-r,-r,r,r);
+  for(const [pos,color] of [[0,'#a07238'],[.26,'#fbd693'],[.54,'#805533'],[.74,'#eec87d'],[1,'#996533']])brass.addColorStop(pos,color);
+  function ring(radius,width,alpha){
+    g.globalAlpha=alpha;g.beginPath();g.arc(0,0,radius,0,tau);stroke(brass,width);
+  }
+  for(const radius of [r+28,r+32,r+58,r+105])ring(radius,.6,.28);
+  ring(r+5,.75,.68);ring(r,1.7,.75);ring(r-19,.7,.75);ring(r-23,.55,.8);
+  // Fine interlocking lines like the border on the back of a playing card.
+  for(const phase of [0,Math.PI]){
+    g.beginPath();
+    for(let i=0;i<=2400;i++){
+      const a=i*tau/2400,d=r-9.5+7.6*Math.sin(40*a+phase);
+      g.lineTo(d*Math.cos(a),d*Math.sin(a));
     }
+    stroke(brass,.65);
   }
-  for(let i=0;i<57;i++){
-    const x=random()*W,y=135+random()*135,w=20+random()*145;
-    rect(x,y,w,.5+random()*1.1,gradient(x,y,x+w,y,'#ffd9a900','#ffd9a933','#ffd9a900'));
+  for(let i=0;i<80;i++){
+    g.save();g.rotate(i*tau/80);
+    const major=i%10===0;
+    g.beginPath();g.moveTo(0,-r-8);g.lineTo(0,-r-(major?38:i%5?12:20));stroke(brass,major?1.15:.7);
+    if(major){
+      suit(3,0,-r-30,1.12,'#052e28');
+      suit(3,0,-r-30,.89,brass);
+      suit(3,0,-r-30,.58,'#0c453c');
+      suit(3,0,-r-30,.31,'#fbd79b');
+    }else if(i%2===0)suit(3,0,-r+9.5,.29,'#eec988');
+    g.restore();
   }
-  glow(772,105,119,'#ffce9085');glow(772,105,56,'#ffe5a6a3');
-  dot(772,105,27,'#fff2d6');
-  // Three layers of architecture, with narrow lit edges facing the moon.
-  const bank=348;
-  for(const [depth,color,side] of [[0,'#956390','#ad719e'],[1,'#493f79','#7b568e'],[2,'#142852','#34426e']]){
-    let x=-40;
-    while(x<W){
-      const w=10+random()*23+depth*3;
-      const top=bank-(65+random()*83-depth*18);
-      rect(x,top,w,bank-top,color);
-      const edge=x>772?x:x+w-4;
-      rect(edge,top,4,bank-top,side);
-      if(random()>.4)rect(x+4,top-6,w-8,6,color);
-      if(random()>.68)rect(x+8,top-21,1,21,color);
-      for(let y=top+4;y<bank;y+=6){
-        for(let i=x+4;i<x+w-4;i+=5){
-          if(random()>.57)rect(i,y,1.65,2.3,random()>.45?'#ffd599aa':'#91c4fa80');
-        }
-      }
-      x+=w-1;
-    }
-  }
-  function tower(x,y,w){
-    const c='#0d1d40',edge='#5f5580';
-    for(const [level,scale] of [[0,1],[-15,.77],[-27,.47]]){
-      const a=w*scale;
-      rect(x-a/2,y+level,a,level?16:bank-y,c);
-      rect(x+a/2-2,y+level,2,level?16:bank-y,edge);
-      rect(x-a/2,y+level,a,1,'#ffdba995');
-    }
-    rect(x-1,y-53,2,27,c);
-    dot(x,y-54,1.1,'#ff886c');glow(x,y-54,6,'#ff886c99');
-    for(let p=x-w/2+4;p<=x+w/2-4;p+=5){
-      rect(p,y+4,1,bank-y-4,'#59669e77');
-      for(let j=y+4;j<bank-7;j+=7)if(random()>.52)rect(p,j,1.4,4,'#ffd79dbc');
-    }
-  }
-  tower(408,228,34);tower(464,207,29);tower(782,257,32);tower(845,208,44);
-  rect(0,bank,W,H-bank,gradient(0,bank,0,H,'#51496d','#192f56','#081730','#061226'));
-  // A narrow waterfront and reflections broken into horizontal ripples.
-  rect(0,bank-4,W,6,'#0b1730');
-  for(let x=0;x<W;x+=6){
-    const warm=random()>.4,c=warm?'#ffcc8a':'#82c5ed';
-    dot(x,bank-1,random()+.3,c);
-    for(let i=0;i<11;i++){
-      const dist=random()**2*115;
-      g.globalAlpha=.46*(1-dist/115);
-      rect(x+(random()-.5)*dist*.28,bank+4+dist,random()*9+1,.6+random(),c);
-    }
-  }
-  g.globalAlpha=1;
-  // A pair of lit cables crosses the river beyond the edge of the fan.
-  for(let i=0;i<=500;i++){
-    const x=380+i,y=326-36*((x-680)/173)**2;
-    if(i%12===0)line(x,y,x,342,'#091936',1.2);
-    if(i%5===0)dot(x,y-1,1,'#ffdf9a');
-    rect(x,y,1.2,2,'#0a1832');
-  }
-  for(const x of [507,853]){
-    rect(x-4,272,8,82,'#091731');rect(x-6,275,12,2,'#827a98');
-    rect(x-1,279,2,54,'#4a496e');dot(x,270,1.2,'#ffbeb3');
-  }
-  rect(380,339,500,6,'#091731');rect(380,338,500,1,'#ffd39ac9');
-  rect(0,0,W,H,gradient(0,0,727,0,'#040e20f5','#06132bf1','#081734cb','#0d223e77','#132a4c1b','#14284c00'));
-  rect(0,0,W,93,gradient(0,0,0,93,'#021127a3','#02112700'));
-  rect(0,341,W,180,gradient(0,341,0,520,'#060f2000','#060f207a','#060f20'));
+  g.restore();
+  const shade=g.createLinearGradient(0,0,510,0);
+  shade.addColorStop(0,'#001a1975');shade.addColorStop(.5,'#031b1b55');shade.addColorStop(1,'#031c1a00');fill(shade);
+  const edge=g.createLinearGradient(0,0,0,launcher?430:h);
+  edge.addColorStop(0,'#031815bd');edge.addColorStop(.24,'#001d1900');
+  edge.addColorStop(.71,'#001c1800');edge.addColorStop(1,'#061b19ed');fill(edge);
 }
-if(typeof module==='object'&&module.exports)module.exports=cityAtDusk;
+if(typeof module==='object'&&module.exports)module.exports=cardsTable;
 else {
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -149,7 +125,7 @@ sound.onclick=()=>{
   sound.querySelector('span').textContent=enabled?'Sound on':'Sound off';
   sound.title=enabled?'Mute soundtrack':'Play the Cards soundtrack';
 };
-cityAtDusk($('.sky'));
+cardsTable($('.sky'));
 const decks=[['Classic','classic-KH','classic-back','classic-AS'],['Deco','deco-JS','deco-back','deco-AD']];
 const hand=$('.hand'), cards=all('.card img'), change=$('#change'), dots=all('#dots button');
 let deck=0;
@@ -188,7 +164,7 @@ function show(n){
     tabs[i].setAttribute('aria-pressed',String(n===i));
   });
   for(const img of [$('.screenshot img'),$('#large')]){
-    img.src='assets/'+shots[n][0]+'.webp';
+    img.src='assets/'+shots[n][0]+'.webp?v=1.0.8';
     img.alt=shots[n][1];
   }
   if(enabled)CardSound.card();
