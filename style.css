@@ -80,6 +80,13 @@ h1 img{width:100%;filter:drop-shadow(0 8px 18px #0003)}
 .skrew{--felt:#198c80;--rail:#09414a}
 .draw{--felt:#b682b5;--rail:#4c367f}
 .hangman{--felt:#bc7143;--rail:#6a2f3e}
+.codenames{--felt:#53294f;--rail:#164c92}
+@media(min-width:736px){
+ .tables .featured{grid-column:1/-1;display:grid;grid-template-columns:38% 1fr;gap:5%;align-items:center}
+ .tables .featured .scene{margin-bottom:0}
+ .tables .featured h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+ .tables .featured p{max-width:55ch}
+}
 .rail{opacity:.35;stroke-width:1}
 .scene .paper,.scene .index{filter:drop-shadow(0 1.7px .3px #aaa5a1) drop-shadow(0 5px 5px #0309146b)}
 .scene .index>use:not([href="#number"]),.scene .lift>use:is([href="#seven"]){stroke:#fff;stroke-width:7}
